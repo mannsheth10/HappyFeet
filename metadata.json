@@ -1,0 +1,27 @@
+{
+    "@type": "dcat:Dataset",
+    "contactPoint":
+    {
+        "fn": "Shuvam Sinha",
+        "hasEmail": "mailto:shuvam2@illinois.edu"
+    },
+    "description": "County-level dataset and reproducible workflow integrating the USDA ERS Food Environment Atlas (2025 edition), CDC PLACES county estimates (2025 release), and U.S. Census Bureau American Community Survey 5-year estimates (2020-2024). The three sources are joined on the primary key 5-digit county FIPS code into a single table of 3,134 U.S. counties with measures of food store access, grocery store availability, median household income, poverty, and adult obesity, diabetes, and food insecurity prevalence. The project looks at whether limited food access is associated with higher obesity and diabetes rates.",
+    "identifier": "https://github.com/mannsheth10/HappyFeet",
+    "keyword":
+    [
+        "food access",
+        "food deserts",
+        "food environment",
+        "obesity",
+        "diabetes",
+        "food insecurity",
+        "household income",
+        "poverty",
+        "public health",
+        "county-level data",
+        "FIPS",
+        "data integration"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "title": "HappyFeet: Food Access, Income, and Diet-Related Health in U.S. Counties"
+}

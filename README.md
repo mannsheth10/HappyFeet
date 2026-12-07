@@ -1,2 +1,128 @@
-# HappyFeet
-Data Repository for IS 477 Group (Fall 2026)
+# Does Food Access Predict Health Outcomes? 
+## Summary
+For this project we want to look at whether where people live has anything to do with how healthy they are. More specifically, we're trying to see if counties where a lot of people live far from a grocery store also have higher adult obesity and diabetes rates, and if that holds up once income and poverty are taken into account. People assume bad food access and poor health go together, so we wanted to actually test it. 
+
+In our project, we wanted to determine whether the location of people and where they live has an effect on their health. We wanted to see if counties with less access to grocery stores observe a higher adult obesity and diabetes rate while taking into account income levels. We were interested in analyzing if less access to food leads to poor health for people in those counties. In our project, we utilized 3 different datasets and combined them all together for analysis. The first dataset is a U.S Census dataset (Raw data can be found [here](data/raw/acs5_county_2024.csv)) providing income levels on a per county basis allowing us access to wealth and poverty levels inside each county. The next dataset is from the USDA Food Environment Atlas (raw data can be found [here](data/raw/fea_county_2025.zip)) and provides information on access to food and grocery stores on a per county basis. The final dataset is from the CDC (raw data can be found [here](data/raw/places_county_2025.csv) and provides information on obesity and diabetes rates also on a per county basis. All 3 of these datasets were merged together using the Federal Information Processing Standards (FIPS) code for each county with each county having its own unique code that could be used to match records across different datasets. 
+
+Our motivation for this project mainly came from when we were brainstorming as a group and someone brought up how there are not too many grocery stores directly on campus. After hearing this, someone thought of the idea of analyzing access to grocery stores and how that affects the health of those individuals. From a simple comment about campus grocery stores, we decided to extrapolate to the entire country and determine how access to grocery stores in a given county may affect the health of the individuals in those counties. 
+
+Our research question is among US counties, is the share of residents with low access to grocery stores associated with higher adult obesity and diabetes, after adjusting for poverty rates and median household income.
+
+## Data Profile
+### US Census Bureau 
+
+Raw data: [ACS Raw Data](data/raw/acs5_county_2024.csv)
+
+The structure of this dataset is a CSV with 3,222 rows and 7 different columns and was pulled from the US Census Bureau using an API key. Each row is a different observation with each observation being a unique county in the United States. Included in the columns is both a state and county code which can be combined together to create a FIPS code, which as mentioned before is how we will integrate all of the datasets and is a unique identifier for each county. The content of this dataset consists of economic values for every county in the US. It gives us an overall metric to evaluate economic income and standing in a particular county and a mode of comparing counties across the country. Some characteristics of this dataset entail its ability to separate out people who have an income below the poverty line as well as people who are considered in poverty status. One ethical constraint present in this dataset is the idea that some counties have both extremely wealthy and extremely poor areas. This wealth distribution in some counties can create fallacies and the ethics of classifying counties as more well off than they actually are could create dangers when trying to use this information in the real world. For example, a county like Cook with a city as large as Chicago with parts of the city being extremely wealthy while other parts of it are some of the poorest can create ethical concerns when looking at this data on a per county basis. This dataset relates to our question as it gives us an economic measure on a per county basis allowing us to hold income and poverty levels constant when looking into if health is affected by the access, or lack thereof, of grocery stores. 
+
+### US Department of Agriculture (Food Atlas)
+
+Raw Data: [FEA Raw Data](data/raw/fea_county_2025.zip)
+
+The structure of this dataset is again a CSV with 3,136 different observations and 10 different columns. It again provides us a column containing a FIPS code which will allow us to match records across datasets. In terms of the content of this dataset, it gives us information on the level of access to a food store in different counties. For each county, it provides us an aggregated percentage of people who have low access to food giving us a baseline as to the ability of individuals to have access to food stores. In addition to an aggregated value, it also provides us the percentage of people who have access to food stores separated by different groups. Some of these different groups include people with no cars, senior citizens and children. With the information on accessibility to food stores, it also provides information as to the percentage of people with diabetes on a per county basis. One ethical constraint in this dataset is how low access to food stores is determined. In the Atlas definition of low access, it determined that low access is being over 1 mile away in an urban area or 10 miles away in a rural area. This is a value that is relatively arbitrary and changes based on where you are located. So some people may be determined as being within range of a grocery store when they are actually not and vice versa. This can cause some counties to have misleading values and can create ethical problems when comparing between counties. This dataset relates to our research question as it provides us metrics that can be used to determine access to grocery stores. By having this information, we can use it to determine if there is a correlation between access to food stores and health in a given population. 
+
+### Center For Disease Control and Prevention (PLACES County Data)
+
+Raw Data: [PLACES Raw Data](data/raw/places_county_2025.csv)
+
+The last dataset we utilized was the PLACES dataset which gave us information pertaining to the health of individuals in a given county. In this dataset, it is presented as a CSV and there are 14 different columns and 3,143 different observations. One of these columns is again the FIPS code allowing us to combine the observations together from different datasets. Within the data, it provides us information on the county population as well as the population of those 18 plus. From there, it gives us health information of the population in those counties. Some of these health observations include the percentage of people with obesity, food insecurity, and diabetes. This is then also presented with the lower and upper confidence intervals for each grouping. These data points allow us to make an assessment of the health of the county as a whole and can help us determine whether things like obesity and diabetes are prevalent in the area. One ethical constraint of this is that some counties may be misrepresented as a determining factor of these numbers is the ability of the people in the county to have access to a medical facility to be diagnosed with something like diabetes or obesity. Because access to medical facilities is different for each county, some counties may be misrepresented and not accurate which can lead to ethical issues if the results are used in practice. One legal constraint of this data surrounds around the idea that because this data contains health information, when acquiring this information, it must follow all HIPAA rules and regulations and no person level information could be presented. This leads to a constraint as for future work, if more detailed analysis was needed, no additional data would be able to be provided due to HIPAA laws. This data relates to our research question as it gives us the information we need to assess the actual health of people in the county and determine if obesity and diabetes are prevalent in these areas so we can then use that information in unison with the other two datasets to answer our research question. 
+
+## Data Quality Assessment Summary
+
+Before analysis, we assessed each of our three county-level datasets on four dimensions of data quality: completeness, consistency, accuracy, and timeliness. 
+For review, all raw data files can be found here 
+
+US Census Bureau (ACS): [ACS Raw Data](data/raw/acs5_county_2024.csv)
+
+Food Atlas (FEA): [FEA Raw Data](data/raw/fea_county_2025.zip)
+
+PLACES (CDC): [PLACES](data/raw/places_county_2025.csv)
+
+### Completeness
+The ACS data are nearly complete. All 50 states, the District of Columbia, and Puerto Rico are represented, and the row count matches the total from the source. The only missing value is the median household income for De Baca County, New Mexico, which was recorded as the placeholder -666666666 instead of a real number.
+
+The FEA file has complete identifiers (FIPS, state, and county name) but gaps in its measures. Overall, low-income, and no-car low access each have 3 missing values, children have 6, seniors have 5, and diabetes has 24. Grocery stores per 1,000 residents have 910, by far the largest gap. The Atlas originally coded these gaps as -9999 or -8888, and we replaced them with blank cells.
+
+PLACES have complete identifiers and population counts. However, 187 counties are missing adjusted obesity and diabetes estimates, and 844 are missing adjusted food insecurity estimates recorded as null. 
+
+### Consistency
+
+In all three datasets, FIPS codes are five digits, unique, and usable as the unique identifier. In the ACS file, the code is built from a two-digit state code and a three-digit county code. All numeric columns follow the same schema (no negative values expected), except for the placeholder income value. Text columns contain only text, and all state names are valid.
+
+The main consistency problem is Connecticut. The Atlas uses the old county codes (09001–09015), while ACS and PLACES use the newer planning-region codes (09110–09190). The two differing codes cannot be joined, so we removed these rows and recorded them in (data/processed/fea_excluded.csv). That leaves 50 Atlas states (49 states plus Washington D.C.).
+
+We also removed the Atlas' adult obesity column because it reports one state-level value repeated across every county in a state. PLACES will supply obesity, and we will cross-check it against diabetes. PLACES has 51 entries (50 states plus D.C.) and uses the updated relevant FIPS codes.
+
+### Accuracy
+
+We had no independent source against which to verify semantic accuracy, so we relied on syntactic and logic tests. In the ACS file, names are valid text and populations range from 33 to about 9.9 million. Logic tests confirmed that no counts were negative, that no county had more people below the poverty line than residents, and that no income exceeded $250,000. The only failure was the placeholder income value.
+
+In the Atlas, every column parses as a number, all percentages fall between 0 and 100, and grocery stores per 1,000 residents range from 0.04 to 2.34, which makes sense in this situation. One issue is that the overall measure used to determine access to a grocery stores uses one mile in urban areas and ten miles in rural areas, while the children, seniors, and no-car measures use one mile everywhere. This explains why Holmes County, Ohio has 5% overall low access but 89% for children, and why Kusilvak, Alaska shows 0% overall but 55% for no-car households. These columns shouldn't be compared directly with the overall measure in rural counties.
+
+PLACES values are numeric and plausible. Adjusted obesity ranges from 17% to 55%, diabetes from 6% to 24%, and food insecurity from 5% to 47%.
+
+### Timeliness
+
+The ACS data were released in January 2026 and cover a five-year period ending in 2024. The Atlas data was released in 2025, but its low-access and diabetes data are from 2019 and its grocery store data from 2020. Timeliness details for the Atlas and PLACES are recorded in their manifest files which can be found in (data/raw). The mismatch in time periods is a limitation to acknowledge in the analysis but is recent and similair enough for us to continue our analysis. 
+
+### Conclusion
+
+The three datasets are clean enough to merge on the FIPS code and will be sufficient for data analysis and to answer our research question. The main limitations are the large amount of missing grocery store data, Connecticut's exclusion from the Atlas merge, the mixed distance definitions in the Atlas, and the gap between the 2019–2020 Atlas data and the more recent ACS and PLACES data. Overall, the data is suitable for our analysis for this project but these limitations must be noted if results are to be used in practice. 
+
+## Data Cleaning
+
+### USDA Food Environment Atlas
+
+The cleaned dataset can be found here: [FEA Clean Data](data/processed/fea_clean.csv)
+
+The first step in our data cleaning was to remove variables that would not help us answer our research question. We kept eight: the five low-access measures, grocery stores per 1,000 residents, diabetes percentage, and obesity percentage. This limits our analysis to relevant data and gives every county the same set of measures, which improves consistency across the three datasets. It also supports accuracy by leaving out measures that do not suit a county-level analysis.
+
+Next, we created the FIPS code by attaching the county code to the state code in a new column. This gives each county a unique identifier in the same five-digit format used by the other two datasets. It improves consistency, removes duplicate or ambiguous identifiers, and makes the merge reliable.
+
+We then converted the Atlas' missing-data codes (-9999 and -8888) to blank cells and stored the values as numbers. The codes are not real measurements, so leaving them in would distort our analysis. Removing them improves accuracy. The blank cells improve completeness by showing exactly which values are missing so missing data can be reported and handled properly. Storing the values as numbers also keeps each column's format consistent.
+
+Finally, we removed Connecticut's rows because the Atlas uses the old county codes, which do not match the planning-region codes in the other two datasets. Removing them resolves this consistency problem and prevents failed or incorrect merges, which improves accuracy. It does reduce completeness, since Connecticut is no longer represented, so we recorded the excluded rows separately. We thought that the gain in accuracy outweighed the loss in completeness.
+
+Overall, these steps produced a focused, consistently formatted food access dataset that is ready to merge and no longer contains placeholder values. They address consistency, accuracy, and completeness of our dataset allowing for more reliable analysis. 
+
+
+### PLACES Health Data 
+
+The cleaned dataset can be found here: [PLACES Clean Data](data/processed/places_county_2025_clean.csv)
+
+The first step in our PLACES data cleaning was to remove unneeded variables. We reordered the columns and kept eleven: the county FIPS code, state, county name, total population, adult population, and the adjusted prevalence and 95% confidence interval for obesity, food insecurity, and diabetes. This limits our analysis to relevant data and keeps the dataset aligned with the other two, which improves consistency. It also supports accuracy by leaving out measures that do not fit our analysis.
+
+Next, we split each confidence interval into lower and upper columns. We removed the parentheses and spaces, split the text at the comma, converted each half to a number, and removed the original columns to get these values. This improves consistency, because every column now holds one value in one format.
+
+Finally, we renamed the columns to match our naming scheme. The county code column became "fips" to match the merge key, and a "places_" prefix prevents name collisions when the datasets are combined. We also corrected the obesity confidence interval labels, where the lower and upper bounds had initially been given each other's names. This improves consistency through clear, predictable names, and it improves accuracy by labeling each bound correctly.
+
+Overall, these steps produced a numeric, consistently labeled PLACES dataset that is ready to merge and analyze. Cleaning improved consistency and accuracy so it can be ready for analysis. 
+
+### ACS Income and Poverty Data
+
+The cleaned Dataset can be found here: [ACS Clean Data](data/processed/county_income_2024_cleaned.csv)
+
+The first step in our ACS data cleaning was to split the combined name column at the comma into county_name and state_name. This allows us to filter, group, and compare by county or by state. It improves consistency, because each column now holds one kind of information in one format.
+
+Then, we renamed the columns from Census variable codes to more descriptive names. This improves consistency by making every column understandable during analysis. We also converted the population, income, and poverty columns from text to numbers so they can be used in calculations.
+
+Our next step was to create the FIPS code by attaching the county code to the state code and moving the new column to the front of the dataset. This gives each county a unique identifier in the same five-digit format used by the other two datasets which improves consistency so the merge can be effective.
+
+After that, we removed the Puerto Rico rows. The Atlas and PLACES datasets cover only the 50 states and the District of Columbia, so Puerto Rico would have no match. Removing it aligns the three datasets and prevents unmatched records from entering the merge, which improves consistency and accuracy. It slightly reduces completeness, but we felt that matching the geographic coverage was more important.
+
+Finally, we standardized the text in the name columns by converting them to lowercase, replacing spaces in county names with underscores, and removing the leading space left in the state name by the split. This removes hidden characters that could cause mismatches, which improves consistency and accuracy.
+
+Overall, these steps produced a consistently formatted ACS dataset with descriptive column names and a reliable FIPS key, ready to merge with the other two. Cleaning improved consistency and accuracy at a small cost to completeness. 
+
+## Lessons Learned and Future Work
+
+During our project, one of the main lessons we learned was the importance of understanding the inner workings and the structure of the data. Outside of this class, we have never worked with multiple datasets to answer one question and never had to acquire, clean and merge our data in this form before. So when first coming to an agreement to answer this research question and use these datasets, we were unsure of how we would accomplish our goal and the steps we would have to take. When first starting, we jumped straight into creating scripts for data acquisition and trying to clean our data so we can immediately get it merged. While there was some benefit to this, I think one of the biggest lessons we learned was the importance of taking a step back and actually understanding the data, how it is presented and what is needed to be done before it can actually be useful. If we took some time to really understand how things like FIPS codes are created and presented, what blank data points or large outliers actually mean, or just understanding how the three datasets relate to each other, I think we would have saved ourselves some time and gotten a deeper understanding of the data and the project steps much earlier in the process. We learned that this analysis earlier on in the process allows a much more holistic understanding of the project, research question, datasets, and process as a whole. One other lesson we learned was what it entails to actually go through a project from start to finish. For most of us, this was our first time having to come up with our own research question, find data to match that research question and be able to find a way to integrate the data together so we can do our analysis. So I think this project taught us lessons about brainstorming, data discovery and acquisition, and full project management. 
+
+Some potential future work that we thought about as we navigated this project was expanding the project to include what types of food people eat in different areas and how that relates to obesity and diabetes. We found that access to grocery stores does affect the level of diabetes and obesity so we would then want to dive deeper and analyze what they are actually eating and are there any commonalities between people with low access and their diets. This could be interesting to see as we know that low access to correlates to higher diabetes and obesity rates, but what is truly causing that. Could it be that they are not getting enough of one food group like fruits and vegetables or are they eating too many high fat content foods? Diving deeper into this question allows us to get a more holistic answer to our research question and gives us more information on the root problem so if this project is ever used in practice, you would have the whole story. One other potential future project that could stem from this is analyzing what types of stores these people shop at if they have low access to food. Are they shopping at the local gas station because the nearest grocery store is too far, are they travelling long distances to go to a grocery store or are they utilizing some other service. This question helps us get a better understanding of what is actually happening and what a livelihood of someone without access to a grocery store may look like. Then if this information was used in practice, you would be able to get more of the story and see what the landscape actually looks like so you know what steps would need to be taken to solve the root problem of the issue. 
+
+## Challenges
+
+One of the biggest challenges we faced was matching all of the counties together between datasets using the FIPS code when not all of them had the same form. The biggest challenge arose when we discovered that the counties in Connecticut specifically in the Food Atlas dataset utilized old codes that would not match with the other two datasets. This meant that record linkage and merging the datasets specifically for Connecticut would be extremely difficult and potentially not as accurate. We considered utilizing the county names to merge these points with the other datasets but discovered that some counties share the same name with other counties but are not the actual same place. This would cause potentially fictitious links and could skew our results if we linked certain counties incorrectly. Because of this, to preserve accuracy, we excluded these counties from our full analysis and added them to [FEA Excluded](fea_excluded.csv). While this decreased completeness, to ensure we got accurate and reliable data and results, we thought this was the best method to solve this issue. Another challenge that we faced was managing to stay organized in the Github repository with as large of a project as this. Early on, we did not establish an organization method that made sense for all of us and allowed us to stay organized. Because of this, files were often placed in different locations and navigating the repository was often difficult. Once we noted this, as a group, we quickly established a method to keep track of all of our files and make an organization that made sense for all of us. Once we did this, it was a lot easier to navigate our repository and finding files and knowing where to place files was much easier. This was one of the most influential changes we made as a group as because the project itself was very long and required a lot of information, an organized repository made us much more efficient and ensured all group members were on the same page. One last challenge we faced was navigating how we wanted to format our datasets to ensure they all followed the same format before merging. All of the datasets followed a different format with some showing blank values a certain way, some addressing columns a certain way and many other data format choices that were different from each other. Because of this, we needed to establish a global format rule that we would all follow when cleaning our dataset. This was something we did not note early on and caused data to be formatted differently even after initial cleaning. Once we noted this, we created a global formatting rule which established rules as to how we wanted to handle certain format decisions and what format all of the data should follow. This resolution allowed all of our data to be formatted correctly and allowed merging the datasets to result in a consistent and global format so analysis can be conducted on all of the datasets at the same time. Overall, we faced many challenges over the course of this project but these were some of the most influential problems and where we learned our biggest lessons. With this project, we hope to continue to grow our data science skills and utilize these lessons in following projects to improve our overall project development. 
+
+
+

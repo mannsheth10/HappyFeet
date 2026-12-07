@@ -1,0 +1,5 @@
+outcome,model,formula,n_counties,low_access_coef,low_access_p_value,r_squared
+obesity,Model 1,obesity ~ low_access,2944,-0.0145,0.0019,0.0033
+obesity,Model 2,obesity ~ low_access + median_income + poverty_rate,2944,-0.0108,0.0026,0.4136
+diabetes,Model 1,diabetes ~ low_access,2944,-0.0062,0.0063,0.0025
+diabetes,Model 2,diabetes ~ low_access + median_income + poverty_rate,2944,-0.0012,0.3739,0.6591

@@ -1,0 +1,56 @@
+Model 1: obesity ~ low_access
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                obesity   R-squared:                       0.003
+Model:                            OLS   Adj. R-squared:                  0.003
+Method:                 Least Squares   F-statistic:                     9.697
+Date:                Mon, 07 Dec 2026   Prob (F-statistic):            0.00186
+Time:                        11:10:52   Log-Likelihood:                -8748.8
+No. Observations:                2944   AIC:                         1.750e+04
+Df Residuals:                    2942   BIC:                         1.751e+04
+Df Model:                           1                                         
+Covariance Type:            nonrobust                                         
+==============================================================================
+                 coef    std err          t      P>|t|      [0.025      0.975]
+------------------------------------------------------------------------------
+Intercept     38.0157      0.145    261.936      0.000      37.731      38.300
+low_access    -0.0145      0.005     -3.114      0.002      -0.024      -0.005
+==============================================================================
+Omnibus:                      210.346   Durbin-Watson:                   1.060
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):              322.959
+Skew:                          -0.569   Prob(JB):                     7.42e-71
+Kurtosis:                       4.157   Cond. No.                         52.0
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+
+Model 2: obesity ~ low_access + median_income + poverty_rate
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                obesity   R-squared:                       0.414
+Model:                            OLS   Adj. R-squared:                  0.413
+Method:                 Least Squares   F-statistic:                     691.1
+Date:                Mon, 07 Dec 2026   Prob (F-statistic):               0.00
+Time:                        11:10:52   Log-Likelihood:                -7968.0
+No. Observations:                2944   AIC:                         1.594e+04
+Df Residuals:                    2940   BIC:                         1.597e+04
+Df Model:                           3                                         
+Covariance Type:            nonrobust                                         
+=================================================================================
+                    coef    std err          t      P>|t|      [0.025      0.975]
+---------------------------------------------------------------------------------
+Intercept        46.3831      0.574     80.766      0.000      45.257      47.509
+low_access       -0.0108      0.004     -3.011      0.003      -0.018      -0.004
+median_income    -1.4498      0.054    -26.797      0.000      -1.556      -1.344
+poverty_rate      0.1018      0.016      6.213      0.000       0.070       0.134
+==============================================================================
+Omnibus:                      156.180   Durbin-Watson:                   1.166
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):              197.823
+Skew:                          -0.523   Prob(JB):                     1.11e-43
+Kurtosis:                       3.721   Cond. No.                         292.
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+

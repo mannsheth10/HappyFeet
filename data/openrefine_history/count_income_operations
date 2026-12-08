@@ -1,0 +1,215 @@
+[
+  {
+    "op": "core/column-split",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "NAME",
+    "guessCellType": true,
+    "removeOriginalColumn": true,
+    "mode": "separator",
+    "separator": ",",
+    "regex": false,
+    "maxColumns": 0,
+    "description": "Split column NAME by separator"
+  },
+  {
+    "op": "core/column-rename",
+    "oldColumnName": "NAME 1",
+    "newColumnName": "county_name",
+    "description": "Rename column NAME 1 to county_name"
+  },
+  {
+    "op": "core/column-rename",
+    "oldColumnName": "NAME 2",
+    "newColumnName": "state_name",
+    "description": "Rename column NAME 2 to state_name"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "B01003_001E",
+    "expression": "value.toNumber()",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column B01003_001E using expression value.toNumber()"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "B19013_001E",
+    "expression": "value.toNumber()",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column B19013_001E using expression value.toNumber()"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "B17001_001E",
+    "expression": "value.toNumber()",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column B17001_001E using expression value.toNumber()"
+  },
+  {
+    "op": "core/column-rename",
+    "oldColumnName": "B01003_001E",
+    "newColumnName": "total_population",
+    "description": "Rename column B01003_001E to total_population"
+  },
+  {
+    "op": "core/column-rename",
+    "oldColumnName": "B17001_001E",
+    "newColumnName": "poverty_status",
+    "description": "Rename column B17001_001E to poverty_status"
+  },
+  {
+    "op": "core/column-rename",
+    "oldColumnName": "B19013_001E",
+    "newColumnName": "household_income",
+    "description": "Rename column B19013_001E to household_income"
+  },
+  {
+    "op": "core/column-rename",
+    "oldColumnName": "B17001_002E",
+    "newColumnName": "income_below_powerty",
+    "description": "Rename column B17001_002E to income_below_powerty"
+  },
+  {
+    "op": "core/column-rename",
+    "oldColumnName": "income_below_powerty",
+    "newColumnName": "income_below_poverty",
+    "description": "Rename column income_below_powerty to income_below_poverty"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "state",
+    "expression": "grel:cells[\"state\"].value + cells[\"county\"].value",
+    "onError": "set-to-blank",
+    "newColumnName": "fips",
+    "columnInsertIndex": 7,
+    "description": "Create column fips at index 7 based on column state using expression grel:cells[\"state\"].value + cells[\"county\"].value"
+  },
+  {
+    "op": "core/column-rename",
+    "oldColumnName": "household_income",
+    "newColumnName": "median_household_income",
+    "description": "Rename column household_income to median_household_income"
+  },
+  {
+    "op": "core/row-removal",
+    "engineConfig": {
+      "facets": [
+        {
+          "type": "list",
+          "name": "state_name",
+          "expression": "value",
+          "columnName": "state_name",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": " Puerto Rico",
+                "l": " Puerto Rico"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        }
+      ],
+      "mode": "row-based"
+    },
+    "description": "Remove rows"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "income_below_poverty",
+    "expression": "value.toNumber()",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column income_below_poverty using expression value.toNumber()"
+  },
+  {
+    "op": "core/column-move-first",
+    "columnName": "fips",
+    "description": "Move column fips to the beginning"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "county_name",
+    "expression": "value.toLowercase()",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column county_name using expression value.toLowercase()"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "state_name",
+    "expression": "value.toLowercase()",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column state_name using expression value.toLowercase()"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "county_name",
+    "expression": "grel:value.replace(\" \", \"_\")",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column county_name using expression grel:value.replace(\" \", \"_\")"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "state_name",
+    "expression": "grel:value.replace(/^\\s+/, \"\")",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Text transform on cells in column state_name using expression grel:value.replace(/^\\s+/, \"\")"
+  }
+]

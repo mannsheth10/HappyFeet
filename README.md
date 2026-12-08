@@ -86,7 +86,7 @@ The three datasets are clean enough to merge on the FIPS code and will be suffic
 
 ## Data Cleaning
 
-Once acquiring our raw data and taking into account our data quality assessment, we began cleaning our dataset utilizing Open Refine. An overview of our data cleaning operations can be found here 
+Once acquiring our raw data and taking into account our data quality assessment, we began cleaning our dataset utilizing Open Refine. 
 
 ### USDA Food Environment Atlas
 

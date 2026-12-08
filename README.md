@@ -6,7 +6,7 @@ In our project, we wanted to determine whether the location of people and where 
 
 Our motivation for this project mainly came from when we were brainstorming as a group and someone brought up how there are not too many grocery stores directly on campus. After hearing this, someone thought of the idea of analyzing access to grocery stores and how that affects the health of those individuals. From a simple comment about campus grocery stores, we decided to extrapolate to the entire country and determine how access to grocery stores in a given county may affect the health of the individuals in those counties. 
 
-Our research question is among US counties is the share of residents with low access to grocery stores associated with higher adult obesity and diabetes, after adjusting for poverty rates and median household income. We then broke this research question down into 4 parts. 1. How strong is the link between the share of a county's population with low food access and its obesity and diabetes rates on their own, before we add in any other variables? 2. Once median household income and the poverty rate are added, does food access still matter or does most of the effect turn out to really be about income? And does poor food access hurt more in low income counties than in wealthier ones? 3. Which groups matter the most? The USDA data breaks low access down for low income residents, households without a car, kids and seniors, so which of these lines up most with health outcomes? PLACES also has a self reported food insecurity measure, so is living far from a store or not being able to afford food the bigger factor? 4. Where are the counties that have all three problems at once, meaning low food access, high poverty and high obesity or diabetes, and do they cluster in certain states or regions?
+Our research question is among US counties is the share of residents with low access to grocery stores associated with higher adult obesity and diabetes, after adjusting for poverty rates and median household income. We then broke this research question down into 4 parts. 1. How strong is the link between the share of a county's population with low food access and its obesity and diabetes rates on their own, before we add in any other variables? 2. Once median household income and the poverty rate are added, does food access still matter or does most of the effect turn out to really be about income? And does poor food access hurt more in low income counties than in wealthier ones? 3. Which groups matter the most? The USDA data breaks low access down for low income residents, households without a car, kids and seniors, so which of these lines up most with health outcomes? PLACES also has a self reported food insecurity measure, so is living far from a store or not being able to afford food the bigger factor? 4. Where are the counties that have all three problems at once, meaning low food access, high poverty and high obesity or diabetes, and do they cluster in certain states or regions? 
 
 To summarize our findings, we concluded that distance to a grocery store alone is not a predictor of obesity and diabetes at the county level. The strongest correlation was found when income and poverty were included as variables as well as when it was combined with low income or lack of access to a car. This indicates that low access alone is not the best indicator of diabetes or obesity however there is a strong correlation when adding income values and access to a car.
 
@@ -32,14 +32,15 @@ The last dataset we utilized was the PLACES dataset which gave us information pe
 
 ## Data Quality Assessment Summary
 
-Before analysis, we assessed each of our three county-level datasets on four dimensions of data quality: completeness, consistency, accuracy, and timeliness. 
-For review, all raw data files can be found here 
+Before analysis, we assessed each of our three county-level datasets on four dimensions of data quality: completeness, consistency, accuracy, and timeliness. A summary of our analysis can be found below. 
 
-US Census Bureau (ACS): [ACS Raw Data](data/raw/acs5_county_2024.csv)
+For review, our in depth analysis of the completeness, consistency, accuracy, and timeliness can be found below:
 
-Food Atlas (FEA): [FEA Raw Data](data/raw/fea_county_2025.zip)
+US Census Bureau (ACS): [ACS Quality Assessment](docs/census_quality_pre.md)
 
-PLACES (CDC): [PLACES](data/raw/places_county_2025.csv)
+Food Atlas (FEA): [FEA Quality Assessment](docs/fea_quality_pre.md)
+
+PLACES (CDC): [PLACES Quality Assessment](docs/places_quality_pre.md)
 
 ### Completeness
 The ACS data are nearly complete. All 50 states, the District of Columbia, and Puerto Rico are represented, and the row count matches the total from the source. The only missing value is the median household income for De Baca County, New Mexico, which was recorded as the placeholder -666666666 instead of a real number.
@@ -74,9 +75,13 @@ The three datasets are clean enough to merge on the FIPS code and will be suffic
 
 ## Data Cleaning
 
+Once acquiring our raw data and taking into account our data quality assessment, we began cleaning our dataset utilizing Open Refine. An overview of our data cleaning operations can be found here 
+
 ### USDA Food Environment Atlas
 
 The cleaned dataset can be found here: [FEA Clean Data](data/processed/fea_clean.csv)
+
+The full Open Refine data cleaning JSON recipe can be found here: [Atlas Open Refine Recipe](data/openrefine_history/fea_operations.json)
 
 The first step in our data cleaning was to remove variables that would not help us answer our research question. We kept eight: the five low-access measures, grocery stores per 1,000 residents, diabetes percentage, and obesity percentage. This limits our analysis to relevant data and gives every county the same set of measures, which improves consistency across the three datasets. It also supports accuracy by leaving out measures that do not suit a county-level analysis.
 
@@ -92,6 +97,7 @@ Overall, these steps produced a focused, consistently formatted food access data
 ### PLACES Health Data 
 
 The cleaned dataset can be found here: [PLACES Clean Data](data/processed/places_county_2025_clean.csv)
+The full Open Refine data cleaning JSON recipe can be found here: [PLACES Open Refine Recipe](data/openrefine_history/places_operations.json)
 
 The first step in our PLACES data cleaning was to remove unneeded variables. We reordered the columns and kept eleven: the county FIPS code, state, county name, total population, adult population, and the adjusted prevalence and 95% confidence interval for obesity, food insecurity, and diabetes. This limits our analysis to relevant data and keeps the dataset aligned with the other two, which improves consistency. It also supports accuracy by leaving out measures that do not fit our analysis.
 

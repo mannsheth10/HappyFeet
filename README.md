@@ -1,4 +1,12 @@
 # Does Food Access Predict Health Outcomes? 
+
+## Contributors
+
+Jacob Drucker 
+Vansh Patel
+Mann Sheth
+Shuvam Sinha
+
 ## Summary
 For this project we want to look at whether where people live has anything to do with how healthy they are. More specifically, we're trying to see if counties where a lot of people live far from a grocery store also have higher adult obesity and diabetes rates, and if that holds up once income and poverty are taken into account. People assume bad food access and poor health go together, so we wanted to actually test it. 
 
@@ -161,5 +169,27 @@ Some potential future work that we thought about as we navigated this project wa
 
 One of the biggest challenges we faced was matching all of the counties together between datasets using the FIPS code when not all of them had the same form. The biggest challenge arose when we discovered that the counties in Connecticut specifically in the Food Atlas dataset utilized old codes that would not match with the other two datasets. This meant that record linkage and merging the datasets specifically for Connecticut would be extremely difficult and potentially not as accurate. We considered utilizing the county names to merge these points with the other datasets but discovered that some counties share the same name with other counties but are not the actual same place. This would cause potentially fictitious links and could skew our results if we linked certain counties incorrectly. Because of this, to preserve accuracy, we excluded these counties from our full analysis and added them to [FEA Excluded](fea_excluded.csv). While this decreased completeness, to ensure we got accurate and reliable data and results, we thought this was the best method to solve this issue. Another challenge that we faced was managing to stay organized in the Github repository with as large of a project as this. Early on, we did not establish an organization method that made sense for all of us and allowed us to stay organized. Because of this, files were often placed in different locations and navigating the repository was often difficult. Once we noted this, as a group, we quickly established a method to keep track of all of our files and make an organization that made sense for all of us. Once we did this, it was a lot easier to navigate our repository and finding files and knowing where to place files was much easier. This was one of the most influential changes we made as a group as because the project itself was very long and required a lot of information, an organized repository made us much more efficient and ensured all group members were on the same page. One last challenge we faced was navigating how we wanted to format our datasets to ensure they all followed the same format before merging. All of the datasets followed a different format with some showing blank values a certain way, some addressing columns a certain way and many other data format choices that were different from each other. Because of this, we needed to establish a global format rule that we would all follow when cleaning our dataset. This was something we did not note early on and caused data to be formatted differently even after initial cleaning. Once we noted this, we created a global formatting rule which established rules as to how we wanted to handle certain format decisions and what format all of the data should follow. This resolution allowed all of our data to be formatted correctly and allowed merging the datasets to result in a consistent and global format so analysis can be conducted on all of the datasets at the same time. Overall, we faced many challenges over the course of this project but these were some of the most influential problems and where we learned our biggest lessons. With this project, we hope to continue to grow our data science skills and utilize these lessons in following projects to improve our overall project development. 
 
+## References
 
+### Datasets
+
+Centers for Disease Control and Prevention. (2025). *PLACES: County Data (GIS Friendly Format), 2025 release* [Data set]. https://data.cdc.gov/d/i46a-9kgh
+
+U.S. Census Bureau. (2025). *American Community Survey 5-Year Estimates, 2020–2024* [Data set]. https://api.census.gov/data/2024/acs/acs5
+
+U.S. Department of Agriculture, Economic Research Service. (2025). *Food Environment Atlas* [Data set]. https://www.ers.usda.gov/data-products/food-environment-atlas/data-access-and-documentation-downloads
+
+### Software
+
+Python Software Foundation. *Python* (Version 3.13). https://www.python.org
+
+The pandas development team. *pandas* (Version 2.3.1). https://pandas.pydata.org
+
+Hunter, J. D., & Matplotlib Development Team. *Matplotlib* (Version 3.10.0). https://matplotlib.org
+
+Reitz, K. *Requests* (Version 2.34.2). https://requests.readthedocs.io
+
+OpenRefine contributors. *OpenRefine* (Version 3.10.0). https://openrefine.org
+
+Köster, J., & Snakemake contributors. *Snakemake* (Version 9.21.0). https://snakemake.github.io
 

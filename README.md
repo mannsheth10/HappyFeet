@@ -3,8 +3,11 @@
 ## Contributors
 
 Jacob Drucker 
+
 Vansh Patel
+
 Mann Sheth
+
 Shuvam Sinha
 
 ## Summary

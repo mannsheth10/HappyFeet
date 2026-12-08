@@ -36,7 +36,7 @@ Before analysis, we assessed each of our three county-level datasets on four dim
 
 For review, our in depth analysis of the completeness, consistency, accuracy, and timeliness can be found below:
 
-US Census Bureau (ACS): [ACS Quality Assessment](docs/census_quality_pre.md)
+US Census Bureau County Income (ACS): [ACS Quality Assessment](docs/census_quality_pre.md)
 
 Food Atlas (FEA): [FEA Quality Assessment](docs/fea_quality_pre.md)
 
@@ -81,7 +81,7 @@ Once acquiring our raw data and taking into account our data quality assessment,
 
 The cleaned dataset can be found here: [FEA Clean Data](data/processed/fea_clean.csv)
 
-The full Open Refine data cleaning JSON recipe can be found here: [Atlas Open Refine Recipe](data/openrefine_history/fea_operations.json)
+The full Open Refine data cleaning JSON recipe can be found here: [Atlas Recipe](data/openrefine_history/fea_operations.json)
 
 The first step in our data cleaning was to remove variables that would not help us answer our research question. We kept eight: the five low-access measures, grocery stores per 1,000 residents, diabetes percentage, and obesity percentage. This limits our analysis to relevant data and gives every county the same set of measures, which improves consistency across the three datasets. It also supports accuracy by leaving out measures that do not suit a county-level analysis.
 
@@ -97,7 +97,7 @@ Overall, these steps produced a focused, consistently formatted food access data
 ### PLACES Health Data 
 
 The cleaned dataset can be found here: [PLACES Clean Data](data/processed/places_county_2025_clean.csv)
-The full Open Refine data cleaning JSON recipe can be found here: [PLACES Open Refine Recipe](data/openrefine_history/places_operations.json)
+The full Open Refine data cleaning JSON recipe can be found here: [PLACES Recipe](data/openrefine_history/places_operations.json)
 
 The first step in our PLACES data cleaning was to remove unneeded variables. We reordered the columns and kept eleven: the county FIPS code, state, county name, total population, adult population, and the adjusted prevalence and 95% confidence interval for obesity, food insecurity, and diabetes. This limits our analysis to relevant data and keeps the dataset aligned with the other two, which improves consistency. It also supports accuracy by leaving out measures that do not fit our analysis.
 
@@ -107,9 +107,9 @@ Finally, we renamed the columns to match our naming scheme. The county code colu
 
 Overall, these steps produced a numeric, consistently labeled PLACES dataset that is ready to merge and analyze. Cleaning improved consistency and accuracy so it can be ready for analysis. 
 
-### ACS Income and Poverty Data
+### County Income and Poverty Data
 
-The cleaned Dataset can be found here: [ACS Clean Data](data/processed/county_income_2024_cleaned.csv)
+The cleaned Dataset can be found here: [County Income Recipe](data/openrefine_history/county_income_operations)
 
 The first step in our ACS data cleaning was to split the combined name column at the comma into county_name and state_name. This allows us to filter, group, and compare by county or by state. It improves consistency, because each column now holds one kind of information in one format.
 
@@ -123,8 +123,13 @@ Finally, we standardized the text in the name columns by converting them to lowe
 
 Overall, these steps produced a consistently formatted ACS dataset with descriptive column names and a reliable FIPS key, ready to merge with the other two. Cleaning improved consistency and accuracy at a small cost to completeness. 
 
+## Findings
 
 In conducting analysis to answer our 4 main questions originally found in our project plan [Project Plan](ProjectPlan.md), we found many differing results. To start, overall low access to grocery stores without considering income was not meaningfully correlated with diabetes or obesity. We found that diabetes has only a -0.07 R value and obesity only presents a -0.06 R value. Alongside this, as seen below, the trend line in the access-obesity scatterplot is nearly flat and slopes slightly downward: obesity changes by only −0.014 points for each 1-point increase in low access. On its own, low access explains about 0.3% of the variation in each outcome (R² = 0.003). Given these values, they are not significant enough to conclude that there is a correlation between low access with diabetes and obesity. 
+
+The script used for analysis for this step can be found here: [Correlations](scripts/analyze_regression.py)
+
+The results from this script indicating the findings stated above can be found here: [Correlation Results](results/regression_summary.csv) 
 
 [Low-Access to Obesity](results/fig_low_access_vs_health.png)
 

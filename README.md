@@ -123,13 +123,13 @@ Finally, we standardized the text in the name columns by converting them to lowe
 
 Overall, these steps produced a consistently formatted ACS dataset with descriptive column names and a reliable FIPS key, ready to merge with the other two. Cleaning improved consistency and accuracy at a small cost to completeness. 
 
+## Integrating Data 
+
+Once we fully cleaned our data, we created a merge script that merged each dataset into one. We did this by merging it on the FIPS code that uniquely identifies each county allowing us to be confident that record linkage was accurate and conducted correctly. The script for record linkage can be found here: [Integration Script](scripts/integrate.py)
+
 ## Findings
 
 In conducting analysis to answer our 4 main questions originally found in our project plan [Project Plan](ProjectPlan.md), we found many differing results. To start, overall low access to grocery stores without considering income was not meaningfully correlated with diabetes or obesity. We found that diabetes has only a -0.07 R value and obesity only presents a -0.06 R value. Alongside this, as seen below, the trend line in the access-obesity scatterplot is nearly flat and slopes slightly downward: obesity changes by only −0.014 points for each 1-point increase in low access. On its own, low access explains about 0.3% of the variation in each outcome (R² = 0.003). Given these values, the correlation is negligible meaning there is not a high correlation between low access with diabetes and obesity. 
-
-The script used for analysis for this step can be found here: [Correlations](scripts/analyze_regression.py)
-
-The results from this script indicating the findings stated above can be found here: [Correlation Results](results/regression_summary.csv) 
 
 [Low-Access to Obesity](results/fig_low_access_vs_health.png)
 
@@ -140,6 +140,16 @@ When determining which groups matter the most, we found that households with no 
 Looking at some of the most affected counties, we see that 87 counties are in the top 25% for low access (≥32.8%), poverty (≥17.3%), and obesity (≥40.6%) simultaneously, nearly double the roughly 47 expected if the conditions were unrelated. These counties are concentrated in the South, which has 66 of the 87 (76%) but only 44% of the counties analyzed. Louisiana has the most (12), followed by Georgia and Texas (8 each) and Alabama, Mississippi, and South Dakota (7 each). Alabama's Black Belt has the most severe cases, such as Perry County (54.0% obesity, 31.4% poverty) and Greene County (53.4% and 40.1%). These provide some indication as to specific regions with these problems arising and can be used for further research to find indications of the reason why. 
 
 Overall, from our analysis we can conclude that distance to a grocery store alone doesn't predict obesity or diabetes at the county level. Income and poverty are the strongest correlates, and access is associated with poorer health mainly when combined with low income or mobility. These patterns suggest that affordability and transportation may deserve as much attention as store locations.
+
+All scripts used for analysis can be found here: 
+
+[Correlation Script](scripts/analyze_correlations.py)
+
+[Regression Script](scripts/analyze_regression.py)
+
+Scripts used to create figures can be found here:
+
+[Figure Script](scripts/make_figures.py)
 
 ## Lessons Learned and Future Work
 

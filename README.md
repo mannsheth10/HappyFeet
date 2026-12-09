@@ -140,7 +140,7 @@ Our next step was to create the FIPS code by attaching the county code to the st
 
 After that, we removed the Puerto Rico rows. The Atlas and PLACES datasets cover only the 50 states and the District of Columbia, so Puerto Rico would have no match. Removing it aligns the three datasets and prevents unmatched records from entering the merge, which improves consistency and accuracy. It slightly reduces completeness, but we felt that matching the geographic coverage was more important.
 
-Finally, we standardized the text in the name columns by converting them to lowercase, replacing spaces in county names with underscores, and removing the leading space left in the state name by the split. This removes hidden characters that could cause mismatches, which improves consistency and accuracy. Last, we replaced the -666666666 placeholder in De Baca County's median income with a blank cell, since it is a Census code and not a real income.
+Finally, we standardized the text in the name columns by converting them to lowercase, replacing spaces in county names with underscores, and removing the leading space left in the state name by the split. This removes hidden characters that could cause mismatches, which improves consistency and accuracy. The last thing we did was replace the -666666666 placeholder for De Baca County's median income with a blank cell because it's a Census code and not an actual income.
 
 ### Integrating Data 
 
@@ -192,48 +192,31 @@ The contribution report for everything up to milestone 3 can be found [here](con
 The contribution report for everything up to milestone 3 can be found [here](cont_files/Jacob_Drucker_StatusReport_Contribution.md).For the final part of our project, I was tasked with creating the README based off of everything we have done to this point as well as the new information my group members found. I compiled all of the information from past milestones, answered all README questions outlined in the project description based on our data acquisition and analysis and linked all necessary files to the README. Overall, my task was to document all parts of the project and answer the imperative questions surrounding data acquisition, data quality, data cleaning, findings, future work and challenges bringing together our final report that can be found in the README.
 
 ### Vansh Patel
-The contribution report for everything up to milestone 3 can be found [here](cont_files/Vansh_Patel_StatusReport_Contribution.md). Before that I merged the three cleaned datasets with the integration script and did the first exploratory analysis. For the final part I was in charge of the workflow and reproducibility. I wrote the [Snakefile](Snakefile) that ties all of our scripts together and added [verify_raw.py](scripts/verify_raw.py), [extract_fea.py](scripts/extract_fea.py) and [check_cleaned.py](scripts/check_cleaned.py) so the checksums get checked and the OpenRefine step connects to the rest of the workflow. While testing I found that the Census checksum didn't match anymore because the file was saved on Windows and git changed the line endings, so I fixed the manifest and the script so it doesn't happen again. I also made the Census API key only required for a new download, and added the step that replaces the -666666666 income placeholder to the Census OpenRefine recipe since it was missing. Last I tested everything from a fresh clone, saved the pip freeze output and wrote the Reproducing section.
+My contribution report for everything up to milestone 3 can be found [here](cont_files/Vansh_Patel_StatusReport_Contribution.md). Before this milestone I merged the three cleaned datasets with the integration script and did the first exploratory analysis. For the final part my job was the workflow and reproducibility. I wrote the [Snakefile](Snakefile) that connects all of our scripts and I added [verify_raw.py](scripts/verify_raw.py), [extract_fea.py](scripts/extract_fea.py) and [check_cleaned.py](scripts/check_cleaned.py) so the checksums get checked and the OpenRefine step fits in with everything else. When I was testing I noticed the Census checksum stopped matching. It turned out the file was saved on Windows and git changed the line endings, so I fixed the manifest and changed the script so that won't happen again. I also made it so the Census API key is only needed for a new download. The Census OpenRefine recipe was missing the step that replaces the -666666666 placeholder so I added that too. After that I tested everything from a fresh clone, saved our pip freeze and wrote the Reproducing section.
 
 ### Shuvam Sinha
-The contribution report for everything up to milestone 3 can be found [here](cont_files/Shuvam_Sinha_StatusReport_Contribution.md). For that milestone Shuvam handled the USDA Food Environment Atlas from start to finish, writing the acquisition script, the quality assessment and the OpenRefine cleaning. For the final part he was in charge of the metadata and documentation. He wrote the machine readable DCAT metadata in [metadata.json](metadata.json), the [data dictionary](docs/data_dictionary.md) for the merged dataset, the code [LICENSE](LICENSE) and [DATA_LICENSE.md](DATA_LICENSE.md) covering our data and the terms for each source, and the [references](docs/references.md). He also fixed links and made edits throughout the README.
+Shuvam's contribution report for everything up to milestone 3 can be found [here](cont_files/Shuvam_Sinha_StatusReport_Contribution.md). For that milestone he took care of the USDA Food Environment Atlas from start to finish which included the acquisition script, the quality assessment and the cleaning in OpenRefine. In the final part he was responsible for metadata and documentation. He wrote the DCAT metadata in [metadata.json](metadata.json) and the [data dictionary](docs/data_dictionary.md) for our merged dataset. He also added the code [LICENSE](LICENSE), [DATA_LICENSE.md](DATA_LICENSE.md) which covers our data and the terms for each source, and the [references](docs/references.md). On top of that he fixed links and made edits all over the README.
 
 ## Reproducing
 
-Everything needed to rerun our project is in this repo, including the raw data, the cleaned data and all of the scripts. All of our data files are under 50MB so nothing has to be downloaded from Box. The workflow is a [Snakefile](Snakefile) that we run with Snakemake. Every rule in it runs one of the separate scripts in [scripts](scripts), so each step has its own inputs and outputs and can also be run by itself. Because we cleaned the data in OpenRefine the workflow has two targets. `acquire` goes from downloading the data up to the OpenRefine step, and `all` goes from the cleaned OpenRefine exports to the final results.
-
-```mermaid
-flowchart TB
-    acquire_census --> verify_raw
-    acquire_places --> verify_raw
-    acquire_fea --> verify_raw
-    verify_raw --> extract_fea
-    extract_fea --> openrefine[OpenRefine cleaning, done by hand with the saved recipes]
-    acquire_census --> openrefine
-    acquire_places --> openrefine
-    openrefine --> check_cleaned
-    check_cleaned --> integrate
-    integrate --> explore
-    integrate --> analyze_correlations
-    integrate --> analyze_regression
-    integrate --> make_figures
-```
+Everything you need to rerun our project is already in this repo. That includes the raw data, the cleaned data and all of the scripts. None of our files are over 50MB so nothing needs to be downloaded from Box. We used Snakemake to tie the scripts together and the steps are in the [Snakefile](Snakefile). Each rule in it just runs one script from the [scripts](scripts) folder, so every step can be run by itself too. Since our cleaning was done in OpenRefine the workflow is split in two parts. The `acquire` part handles everything up to OpenRefine and the `all` part takes the cleaned files and produces the results.
 
 ### Repository layout
 
-- [data/raw](data/raw) has the raw downloads and a manifest for each one with the source URL, download time and SHA-256 checksum
-- [data/openrefine_history](data/openrefine_history) has the OpenRefine recipe for each dataset
-- [data/processed](data/processed) has the cleaned files, the merged dataset and the merge records
-- [data/etc](data/etc) has the first copies of the data we uploaded for Milestone 2. They aren't used by the workflow, we kept them as a record
-- [scripts](scripts) has one script per step, named after what it does
-- [results](results) has the tables and regression output and [results/figures](results/figures) has the report figures
-- [docs](docs) has the quality assessments, the [data dictionary](docs/data_dictionary.md), the integration notes and the references
-- [cont_files](cont_files) has each of our contribution summaries from the earlier milestones
+- [data/raw](data/raw) holds the raw downloads along with a manifest for each one that has the source URL, the download time and a SHA-256 checksum
+- [data/openrefine_history](data/openrefine_history) holds the OpenRefine recipe for each dataset
+- [data/processed](data/processed) holds the cleaned files, the merged dataset and the records from the merge
+- [data/etc](data/etc) is the first copies of the data we uploaded for Milestone 2, the workflow doesn't use them but we kept them as a record
+- [scripts](scripts) has one script for each step and each one is named after what it does
+- [results](results) has our tables and regression output and [results/figures](results/figures) has the figures used in this report
+- [docs](docs) has the quality assessments, the [data dictionary](docs/data_dictionary.md), notes on the merge and our references
+- [cont_files](cont_files) has everyone's contribution summaries from the earlier milestones
 
-Raw and processed file names say what the data is and what year it covers, and the columns in the cleaned files start with the source they came from (`places_`, `fea_`, `acs_`) so they don't collide after the merge.
+The file names say what the data is and what year it's from. In the cleaned files every column starts with the source it came from, so `places_`, `fea_` or `acs_`, which keeps the names from colliding after the merge.
 
 ### 1. Set up Python
 
-We used Python 3.12. From the main folder of the repo run:
+We ran everything on Python 3.12. From the main folder of the repo run:
 
 ```bash
 python -m venv .venv
@@ -241,7 +224,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-On Windows activate it with `.venv\Scripts\activate` instead. This installs Snakemake too. The packages we installed directly are in [requirements.txt](requirements.txt) and the full list of exact versions we ran with, from `pip freeze`, is in [requirements-freeze.txt](requirements-freeze.txt).
+If you are on Windows the activate command is `.venv\Scripts\activate` instead. Snakemake gets installed with everything else. [requirements.txt](requirements.txt) lists the packages we installed and [requirements-freeze.txt](requirements-freeze.txt) is the output of `pip freeze` with the exact version of every package we had.
 
 ### 2. Run the acquisition workflow
 
@@ -249,27 +232,25 @@ On Windows activate it with `.venv\Scripts\activate` instead. This installs Snak
 snakemake --cores 1 acquire
 ```
 
-This runs these rules:
+The first three rules are `acquire_census`, `acquire_places` and `acquire_fea`. They run [acquire_census.py](scripts/acquire_census.py), [acquire_places.py](scripts/acquire_places.py) and [acquire_fea.py](scripts/acquire_fea.py). Our raw files are already in [data/raw](data/raw) so Snakemake will skip these, but if you delete a raw file and its manifest the rule will download it again and write a new manifest.
 
-1. `acquire_census`, `acquire_places` and `acquire_fea` run [acquire_census.py](scripts/acquire_census.py), [acquire_places.py](scripts/acquire_places.py) and [acquire_fea.py](scripts/acquire_fea.py). Since our raw files are already in [data/raw](data/raw), Snakemake skips these. If you delete a raw file and its manifest, the rule downloads a new copy and writes a new manifest.
-2. `verify_raw` runs [verify_raw.py](scripts/verify_raw.py), which recomputes the SHA-256 checksum of every raw file and compares it to the one in its manifest ([acs5_manifest.json](data/raw/acs5_manifest.json), [places_manifest.json](data/raw/places_manifest.json), [fea_manifest.json](data/raw/fea_manifest.json)). If any file changed the workflow stops. This check runs every time you run `acquire`.
-3. `extract_fea` runs [extract_fea.py](scripts/extract_fea.py), which unzips the Food Atlas so OpenRefine can open StateAndCountyData.csv.
+Next `verify_raw` runs [verify_raw.py](scripts/verify_raw.py). It recomputes the SHA-256 checksum for each raw file and compares it to what is saved in [acs5_manifest.json](data/raw/acs5_manifest.json), [places_manifest.json](data/raw/places_manifest.json) and [fea_manifest.json](data/raw/fea_manifest.json). If anything changed the workflow stops. This check happens every time `acquire` is run.
 
-We tested downloading PLACES and the Food Atlas again from scratch and the new files had the exact same checksums as ours. Downloading the Census data again needs a free API key from https://api.census.gov/data/key_signup.html saved as an environment variable called `CENSUS_API_KEY`. The key is only needed for a new download, not for checking the file we already have.
+Last is `extract_fea` which runs [extract_fea.py](scripts/extract_fea.py) to unzip the Food Atlas so StateAndCountyData.csv can be opened in OpenRefine.
+
+We tried downloading PLACES and the Food Atlas again from scratch and the checksums were exactly the same as ours. To download the Census data again you need a free API key from https://api.census.gov/data/key_signup.html saved as an environment variable called `CENSUS_API_KEY`. You only need the key for a new download. Checking the file we already have works without it.
 
 ### 3. Clean the data in OpenRefine
 
-This is the one step that isn't automated. Our cleaned files are already in [data/processed](data/processed) so you can skip to step 4 if you just want to rerun the analysis. To redo the cleaning, do this for each dataset in OpenRefine:
+This is the only step that isn't automated. Our cleaned files are already in [data/processed](data/processed), so if you only want to rerun the analysis you can go straight to step 4. To redo the cleaning follow these steps for each dataset:
 
-1. Create a new project from the raw file. When importing make sure "Parse cell text into numbers, dates" is unchecked, otherwise the FIPS codes lose their leading zeros.
-2. Go to Undo / Redo, click Apply and paste in the recipe for that dataset.
-3. Click Export, choose Comma-separated value and save it to [data/processed](data/processed) with the file name below.
+1. Make a new OpenRefine project from the raw file. When importing uncheck "Parse cell text into numbers, dates" or else the FIPS codes will lose their leading zeros.
+2. Open Undo / Redo, click Apply and paste in that dataset's recipe.
+3. Export it as Comma-separated value and save it in [data/processed](data/processed) under the name listed below.
 
-| Raw file | OpenRefine recipe | Save the export as |
-|---|---|---|
-| [data/raw/acs5_county_2024.csv](data/raw/acs5_county_2024.csv) | [county_income_operations.json](data/openrefine_history/county_income_operations.json) | `data/processed/county_income_2024_cleaned.csv` |
-| [data/raw/places_county_2025.csv](data/raw/places_county_2025.csv) | [places_operations.json](data/openrefine_history/places_operations.json) | `data/processed/places_county_2025_clean.csv` |
-| `data/raw/fea_county_2025/StateAndCountyData.csv` made in step 2 | [fea_operations.json](data/openrefine_history/fea_operations.json) | `data/processed/fea_clean.csv` |
+- Census: open [acs5_county_2024.csv](data/raw/acs5_county_2024.csv), apply [county_income_operations.json](data/openrefine_history/county_income_operations.json) and save as `county_income_2024_cleaned.csv`
+- PLACES: open [places_county_2025.csv](data/raw/places_county_2025.csv), apply [places_operations.json](data/openrefine_history/places_operations.json) and save as `places_county_2025_clean.csv`
+- Food Atlas: open `data/raw/fea_county_2025/StateAndCountyData.csv` that step 2 made, apply [fea_operations.json](data/openrefine_history/fea_operations.json) and save as `fea_clean.csv`
 
 ### 4. Run the analysis workflow
 
@@ -277,16 +258,16 @@ This is the one step that isn't automated. Our cleaned files are already in [dat
 snakemake --cores 1 --forceall all
 ```
 
-`--forceall` makes Snakemake rerun every analysis step even if the results in the repo look up to date. It doesn't touch the raw data because the analysis starts from the cleaned files. This runs these rules:
+Without `--forceall` Snakemake might decide the results in the repo are already up to date and skip them. It won't touch the raw data because this part starts from the cleaned files. The rules run in this order:
 
-1. `check_cleaned` runs [check_cleaned.py](scripts/check_cleaned.py), which makes sure the three cleaned files are there and every FIPS code is 5 digits and unique. It saves a checksum of each cleaned file to [cleaned_manifest.json](data/processed/cleaned_manifest.json) so there is a record of which cleaned data the results came from.
-2. `integrate` runs [integrate.py](scripts/integrate.py), which merges the three datasets on FIPS into [merged_county.csv](data/processed/merged_county.csv)
-3. `explore` runs [explore.py](scripts/explore.py) for the descriptive stats, correlations and the first figures
+1. `check_cleaned` runs [check_cleaned.py](scripts/check_cleaned.py). It makes sure all three cleaned files exist and that every FIPS code is 5 digits and unique, then saves a checksum of each one to [cleaned_manifest.json](data/processed/cleaned_manifest.json). That way we have a record of which cleaned data the results were made from.
+2. `integrate` runs [integrate.py](scripts/integrate.py) to merge the datasets on FIPS into [merged_county.csv](data/processed/merged_county.csv)
+3. `explore` runs [explore.py](scripts/explore.py) for the descriptive stats, correlations and first figures
 4. `analyze_correlations` runs [analyze_correlations.py](scripts/analyze_correlations.py) for the correlation tables and the triple burden counties
 5. `analyze_regression` runs [analyze_regression.py](scripts/analyze_regression.py) for the regression models
-6. `make_figures` runs [make_figures.py](scripts/make_figures.py) for the figures in the final report
+6. `make_figures` runs [make_figures.py](scripts/make_figures.py) for the figures in our findings
 
-All outputs go to [results](results) and [results/figures](results/figures). We ran both workflows from a fresh clone in a new virtual environment and every results CSV came out exactly the same as the ones in the repo. The only differences were the date and time printed at the top of the regression summaries.
+Everything gets saved to [results](results) and [results/figures](results/figures). We tested the whole thing from a fresh clone in a new virtual environment and got the same results as what's in the repo. The only thing that changed was the date and time at the top of the regression summaries.
 
 ## References
 
@@ -300,18 +281,18 @@ U.S. Department of Agriculture, Economic Research Service. (2025). *Food Environ
 
 ### Software
 
-Python Software Foundation. (2024). *Python* (Version 3.12.7) [Computer software]. https://www.python.org
+Python Software Foundation. *Python* Version 3.12.7. https://www.python.org
 
-The pandas development team. (2026). *pandas* (Version 3.1.2) [Computer software]. https://pandas.pydata.org
+The pandas development team. *pandas* Version 3.1.2. https://pandas.pydata.org
 
-Harris, C. R., et al. (2020). Array programming with NumPy. *Nature, 585*, 357–362. https://doi.org/10.1038/s41586-020-2649-2 (NumPy version 2.5.5)
+NumPy developers. *NumPy* Version 2.5.5. https://numpy.org
 
-Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. *Computing in Science & Engineering, 9*(3), 90–95. https://doi.org/10.1109/MCSE.2007.55 (Matplotlib version 3.11.2)
+Hunter, J. D., & Matplotlib Development Team. *Matplotlib* Version 3.11.2. https://matplotlib.org
 
-Seabold, S., & Perktold, J. (2010). Statsmodels: Econometric and statistical modeling with Python. *Proceedings of the 9th Python in Science Conference*. https://www.statsmodels.org (statsmodels version 0.15.0)
+Seabold, S., & Perktold, J. *statsmodels* Version 0.15.0. https://www.statsmodels.org
 
-Reitz, K. *Requests* (Version 2.34.2) [Computer software]. https://requests.readthedocs.io
+Reitz, K. *Requests* Version 2.34.2. https://requests.readthedocs.io
 
-OpenRefine contributors. *OpenRefine* (Version 3.10.0) [Computer software]. https://openrefine.org
+OpenRefine contributors. *OpenRefine* Version 3.10.0. https://openrefine.org
 
-Mölder, F., Jablonski, K. P., Letcher, B., Hall, M. B., Tomkins-Tinch, C. H., Sochat, V., Forster, J., Lee, S., Twardziok, S. O., Kanitz, A., Wilm, A., Holtgrewe, M., Rahmann, S., Nahnsen, S., & Köster, J. (2021). Sustainable data analysis with Snakemake. *F1000Research, 10*, 33. https://doi.org/10.12688/f1000research.29032.2 (Snakemake version 9.21.0)
+Mölder, F., Jablonski, K. P., Letcher, B., Hall, M. B., Tomkins-Tinch, C. H., Sochat, V., Forster, J., Lee, S., Twardziok, S. O., Kanitz, A., Wilm, A., Holtgrewe, M., Rahmann, S., Nahnsen, S., & Köster, J. 2021. Sustainable data analysis with Snakemake. *F1000Research, 10*, 33. https://doi.org/10.12688/f1000research.29032.2

@@ -10,18 +10,18 @@ U.S. Department of Agriculture, Economic Research Service. (2025). *Food Environ
 
 ## Software
 
-Python Software Foundation. (2024). *Python* (Version 3.12.7) [Computer software]. https://www.python.org
+Python Software Foundation. *Python* Version 3.12.7. https://www.python.org
 
-The pandas development team. (2026). *pandas* (Version 3.1.2) [Computer software]. https://pandas.pydata.org
+The pandas development team. *pandas* Version 3.1.2. https://pandas.pydata.org
 
-Harris, C. R., et al. (2020). Array programming with NumPy. *Nature, 585*, 357–362. https://doi.org/10.1038/s41586-020-2649-2 (NumPy version 2.5.5)
+NumPy developers. *NumPy* Version 2.5.5. https://numpy.org
 
-Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. *Computing in Science & Engineering, 9*(3), 90–95. https://doi.org/10.1109/MCSE.2007.55 (Matplotlib version 3.11.2)
+Hunter, J. D., & Matplotlib Development Team. *Matplotlib* Version 3.11.2. https://matplotlib.org
 
-Seabold, S., & Perktold, J. (2010). Statsmodels: Econometric and statistical modeling with Python. *Proceedings of the 9th Python in Science Conference*. https://www.statsmodels.org (statsmodels version 0.15.0)
+Seabold, S., & Perktold, J. *statsmodels* Version 0.15.0. https://www.statsmodels.org
 
-Reitz, K. *Requests* (Version 2.34.2) [Computer software]. https://requests.readthedocs.io
+Reitz, K. *Requests* Version 2.34.2. https://requests.readthedocs.io
 
-OpenRefine contributors. *OpenRefine* (Version 3.10.0) [Computer software]. https://openrefine.org
+OpenRefine contributors. *OpenRefine* Version 3.10.0. https://openrefine.org
 
-Mölder, F., Jablonski, K. P., Letcher, B., Hall, M. B., Tomkins-Tinch, C. H., Sochat, V., Forster, J., Lee, S., Twardziok, S. O., Kanitz, A., Wilm, A., Holtgrewe, M., Rahmann, S., Nahnsen, S., & Köster, J. (2021). Sustainable data analysis with Snakemake. *F1000Research, 10*, 33. https://doi.org/10.12688/f1000research.29032.2 (Snakemake version 9.21.0)
+Mölder, F., Jablonski, K. P., Letcher, B., Hall, M. B., Tomkins-Tinch, C. H., Sochat, V., Forster, J., Lee, S., Twardziok, S. O., Kanitz, A., Wilm, A., Holtgrewe, M., Rahmann, S., Nahnsen, S., & Köster, J. 2021. Sustainable data analysis with Snakemake. *F1000Research, 10*, 33. https://doi.org/10.12688/f1000research.29032.2

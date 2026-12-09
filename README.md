@@ -195,6 +195,8 @@ The contribution report for everything up to milestone 3 can be found [here](con
 
 ### Jacob Drucker 
 
+The contribution report for everything up to milestone 3 can be found [here](cont_files/Jacob_Drucker_StatusReport_Contribution.md).For the final part of our project, I was tasked with creating the README based off of everything we have done to this point as well as the new information my group members found. I compiled all of the information from past milestones, answered all README questions outlined in the project description based on our data acquisition and analysis and linked all necessary files to the README. Overall, my task was to document all parts of the project and answer the imperative questions surrounding data acquisition, data quality, data cleaning, findings, future work and challenges bringing together our final report that can be found in the README.
+
 ### Vansh Patel
 
 ### Shuvam Sinha

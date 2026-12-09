@@ -136,7 +136,7 @@ Overall, these steps produced a consistently formatted ACS dataset with descript
 
 ### Integrating Data 
 
-Once we fully cleaned our data, we created a merge script that merged each dataset into one. We did this by merging it on the FIPS code that uniquely identifies each county allowing us to be confident that record linkage was accurate and conducted correctly. The script for record linkage can be found here: [Integration Script](scripts/integrate.py)
+Once we fully cleaned our data, we created a merge script that merged each dataset into one. We did this by merging it on the FIPS code that uniquely identifies each county allowing us to be confident that record linkage was accurate and conducted correctly. The script for record linkage can be found here: [Integration Script](scripts/integrate.py) and a description of our integration process can be found [here](docs/merged_process.md)
 
 ## Findings
 

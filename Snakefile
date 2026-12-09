@@ -1,17 +1,14 @@
-# Snakemake workflow for the HappyFeet project
+# Snakemake workflow for our project
 #
-# We cleaned the data in OpenRefine, so the workflow has two parts:
+# We cleaned the data in OpenRefine so this is split into two parts.
+# snakemake --cores 1 acquire
+#     downloads the raw data or checks the copies we have, verifies the checksums
+#     and unzips the Food Atlas so it can go into OpenRefine
+# after that the raw files get cleaned in OpenRefine with the recipes in data/openrefine_history
+# snakemake --cores 1 --forceall all
+#     goes from the cleaned files to the final results
 #
-#   snakemake --cores 1 acquire
-#       Workflow 1: download the raw data (or check the copies we have),
-#       verify the SHA-256 checksums and unzip the Food Atlas for OpenRefine.
-#
-#   (clean the three raw files in OpenRefine with the recipes in data/openrefine_history)
-#
-#   snakemake --cores 1 --forceall all
-#       Workflow 2: from the cleaned OpenRefine exports to the final results.
-#
-# Every rule just runs one script from scripts/, so each step can also be run on its own.
+# Each rule only runs one script from scripts/ so they can also be run one at a time.
 
 PY = "python"
 
@@ -33,8 +30,6 @@ CLEANED = [
 MERGED = "data/processed/merged_county.csv"
 
 
-# ---------------------------------------------------------------- targets
-
 rule all:
     input:
         "results/descriptive_stats.csv",
@@ -52,7 +47,7 @@ rule acquire:
         "logs/raw_checksums.txt",
 
 
-# ---------------------------------------------------------- workflow 1
+# part 1, acquisition
 
 rule acquire_census:
     output:
@@ -78,7 +73,7 @@ rule acquire_fea:
         "{PY} scripts/acquire_fea.py"
 
 
-# temp() so this check runs again every time the acquire target is asked for
+# the output is temp so this check runs again every time acquire is run
 rule verify_raw:
     input:
         list(RAW.values()),
@@ -99,8 +94,7 @@ rule extract_fea:
         "{PY} scripts/extract_fea.py"
 
 
-# ---------------------------------------------------------- workflow 2
-# The cleaned files have no rule that makes them, they come from OpenRefine.
+# part 2, analysis. The cleaned files don't have a rule because they come from OpenRefine
 
 rule check_cleaned:
     input:

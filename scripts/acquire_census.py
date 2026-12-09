@@ -49,7 +49,7 @@ if not RAW_FILE.exists():
  
     RAW_FILE.parent.mkdir(parents=True, exist_ok=True)
     with RAW_FILE.open("w", newline="", encoding="utf-8") as f:
-        csv.writer(f, lineterminator="\n").writerows(rows)  # same line endings on every OS so the checksum matches  # first row is the header
+        csv.writer(f, lineterminator="\n").writerows(rows)  # always use \n line endings so the checksum is the same on every OS  # first row is the header
  
     fingerprint = sha256_of(RAW_FILE)
  

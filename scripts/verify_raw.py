@@ -1,12 +1,10 @@
-"""Check every raw file against the SHA-256 checksum saved in its manifest.
+"""Checks every raw file against the SHA-256 checksum saved in its manifest.
 
-The acquire scripts write a manifest the first time they download a file. This
-script recomputes each checksum and stops with an error if any file has changed.
+The acquire scripts save a manifest the first time they download something. This
+recomputes the checksums and stops with an error if a file is different.
+Snakemake saves what it prints to logs/raw_checksums.txt.
 
-Input:  data/raw/*_manifest.json and the raw files they describe
-Output: prints one line per file (the Snakefile saves it to logs/raw_checksums.txt)
-
-Run from the repository root:  python scripts/verify_raw.py
+Run from the main folder of the repo: python scripts/verify_raw.py
 """
 from pathlib import Path
 import hashlib

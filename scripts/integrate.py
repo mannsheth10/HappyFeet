@@ -1,16 +1,16 @@
-"""Merge the three cleaned county datasets on the five-digit FIPS code.
+"""Merges the three cleaned county datasets on the 5 digit FIPS code.
 
-Inputs (from data/processed/):
-    places_county_2025_clean.csv   CDC PLACES health estimates
-    fea_clean.csv                  USDA Food Environment Atlas
-    county_income_2024_cleaned.csv Census ACS 2020-2024 income and poverty
+Inputs in data/processed:
+    places_county_2025_clean.csv is the CDC PLACES health data
+    fea_clean.csv is the USDA Food Environment Atlas
+    county_income_2024_cleaned.csv is the Census ACS income and poverty data
 
 Outputs:
-    data/processed/merged_county.csv      one row per county found in all three
-    data/processed/merge_unmatched.csv    counties dropped by the inner join, with the reason
-    data/processed/merge_summary.json     row counts and checks, for the status report
+    data/processed/merged_county.csv has one row for every county that is in all three
+    data/processed/merge_unmatched.csv lists the counties the join dropped and why
+    data/processed/merge_summary.json has row counts and missing values
 
-Run from the repository root:  python scripts/integrate.py
+Run from the main folder of the repo: python scripts/integrate.py
 """
 from pathlib import Path
 import json
@@ -22,7 +22,7 @@ PROCESSED = ROOT / "data" / "processed"
 
 
 def load(name: str) -> pd.DataFrame:
-    # Read FIPS as text so leading zeros (e.g. 01001) survive.
+    # read FIPS as text so the leading zeros stay, like 01001
     df = pd.read_csv(PROCESSED / name, dtype={"fips": str})
     assert df["fips"].str.fullmatch(r"\d{5}").all(), f"{name}: FIPS not 5 digits"
     assert not df["fips"].duplicated().any(), f"{name}: duplicate FIPS"
@@ -35,7 +35,7 @@ def main() -> None:
     acs = load("county_income_2024_cleaned.csv")
 
     # Give the Census columns the same source prefix the other two datasets use,
-    # and derive a poverty rate (people below poverty / people with poverty status determined).
+    # and make a poverty rate from people below poverty divided by people with poverty status determined.
     acs = acs.rename(
         columns={
             "county_name": "acs_county_name",

@@ -1,17 +1,17 @@
-"""First-pass exploratory analysis of the merged county dataset.
+"""First look at the merged county dataset.
 
-This is groundwork for the Analysis and Visualization task, not the final models:
-descriptive statistics, a correlation matrix, and a few plots that tell us whether
-the relationships in our research questions are worth modelling.
+This was the groundwork for the analysis before we did the real models. It makes
+descriptive statistics, a correlation table and a few plots so we could see if
+the relationships in our research questions were worth looking into.
 
-Input:  data/processed/merged_county.csv  (made by scripts/integrate.py)
+Input: data/processed/merged_county.csv which integrate.py makes
 Output: results/descriptive_stats.csv
         results/correlations.csv
         results/fig_low_access_vs_health.png
         results/fig_diabetes_places_vs_fea.png
         results/fig_correlation_heatmap.png
 
-Run from the repository root:  python scripts/explore.py
+Run from the main folder of the repo: python scripts/explore.py
 """
 from pathlib import Path
 
@@ -52,7 +52,7 @@ def main() -> None:
     stats.index = [VARS[c] for c in stats.index]
     stats.round(3).to_csv(RESULTS / "descriptive_stats.csv")
 
-    # Pearson and Spearman correlations (pairwise, so missing values only drop that pair).
+    # Pearson and Spearman correlations, done pairwise so a missing value only drops that one pair
     pearson = data.corr(method="pearson")
     spearman = data.corr(method="spearman")
     rows = []
@@ -71,7 +71,7 @@ def main() -> None:
             )
     pd.DataFrame(rows).to_csv(RESULTS / "correlations.csv", index=False)
 
-    # Figure 1: low food access vs obesity and diabetes (Research Question 1).
+    # Figure 1: low food access vs obesity and diabetes for research question 1
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.5))
     for ax, outcome in zip(axes, ["places_obesity_pct", "places_diabetes_pct"]):
         sub = df[["fea_pct_low_access_2019", outcome]].dropna()

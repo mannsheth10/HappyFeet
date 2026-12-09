@@ -1,12 +1,13 @@
-"""Unzip the Food Environment Atlas download so OpenRefine can open it.
+"""Unzips the Food Environment Atlas download so it can be opened in OpenRefine.
 
-OpenRefine needs StateAndCountyData.csv on its own, not the zip, so this pulls
-it out into data/raw/fea_county_2025/. The zip stays the copy we checksum.
+OpenRefine needs StateAndCountyData.csv by itself instead of the zip, so this
+puts the files in data/raw/fea_county_2025/. We still keep the zip since that is
+the file the checksum is for.
 
-Input:  data/raw/fea_county_2025.zip  (from scripts/acquire_fea.py)
-Output: data/raw/fea_county_2025/StateAndCountyData.csv (plus VariableList.csv and the ReadMe)
+Input: data/raw/fea_county_2025.zip which comes from acquire_fea.py
+Output: data/raw/fea_county_2025/StateAndCountyData.csv plus the variable list and readme
 
-Run from the repository root:  python scripts/extract_fea.py
+Run from the main folder of the repo: python scripts/extract_fea.py
 """
 from pathlib import Path
 import zipfile

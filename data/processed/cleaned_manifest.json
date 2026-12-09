@@ -1,0 +1,23 @@
+{
+  "checked_utc": "2026-12-09T23:41:26.539541+00:00",
+  "files": [
+    {
+      "file": "data/processed/county_income_2024_cleaned.csv",
+      "openrefine_recipe": "data/openrefine_history/county_income_operations",
+      "rows": 3144,
+      "sha256": "9e6e411cb0a1cbdb62771914e1be218ec341c67fe02abe062013072af8d1e7d6"
+    },
+    {
+      "file": "data/processed/fea_clean.csv",
+      "openrefine_recipe": "data/openrefine_history/fea_operations.json",
+      "rows": 3136,
+      "sha256": "3b1d92befe4bdcede27b59fee39ddd4d87d60b83e9fcf5054ce26f186b195e38"
+    },
+    {
+      "file": "data/processed/places_county_2025_clean.csv",
+      "openrefine_recipe": "data/openrefine_history/places_operations.json",
+      "rows": 3143,
+      "sha256": "2320fbb6c13029f1ab8a66fddb825b2f8ee42613a79cf39c996207b0c259b7dc"
+    }
+  ]
+}

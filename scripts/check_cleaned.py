@@ -1,16 +1,14 @@
-"""Check the OpenRefine exports before the analysis workflow uses them.
+"""Checks the cleaned OpenRefine exports before the analysis uses them.
 
-This is the first step of the second workflow in the Snakefile. It makes sure the three cleaned
-files are where integrate.py expects them, that each one has a fips column with
-one 5 digit code per row, and it saves a SHA-256 checksum for each file so we
-have a record of exactly which cleaned data the results came from.
+This is the first step of the analysis part of the Snakefile. It makes sure the
+three cleaned files are where integrate.py looks for them, that each has a fips
+column where every code is 5 digits and unique, and it saves a SHA-256 checksum
+of each file so we know exactly which cleaned data the results came from.
 
-Input:  data/processed/county_income_2024_cleaned.csv
-        data/processed/fea_clean.csv
-        data/processed/places_county_2025_clean.csv
+Input: the three cleaned csv files in data/processed
 Output: data/processed/cleaned_manifest.json
 
-Run from the repository root:  python scripts/check_cleaned.py
+Run from the main folder of the repo: python scripts/check_cleaned.py
 """
 from pathlib import Path
 from datetime import datetime, timezone

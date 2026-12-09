@@ -200,9 +200,72 @@ The contribution report for everything up to milestone 3 can be found [here](con
 The contribution report for everything up to milestone 3 can be found [here](cont_files/Jacob_Drucker_StatusReport_Contribution.md).For the final part of our project, I was tasked with creating the README based off of everything we have done to this point as well as the new information my group members found. I compiled all of the information from past milestones, answered all README questions outlined in the project description based on our data acquisition and analysis and linked all necessary files to the README. Overall, my task was to document all parts of the project and answer the imperative questions surrounding data acquisition, data quality, data cleaning, findings, future work and challenges bringing together our final report that can be found in the README.
 
 ### Vansh Patel
+The contribution report for everything up to milestone 3 can be found [here](cont_files/Vansh_Patel_StatusReport_Contribution.md). Before that I merged the three cleaned datasets with the integration script and did the first exploratory analysis. For the final part I was in charge of the workflow and reproducibility. I wrote the two workflow scripts [run_acquisition.py](run_acquisition.py) and [run_analysis.py](run_analysis.py) that call all of our scripts in order, and added [extract_fea.py](scripts/extract_fea.py) and [check_cleaned.py](scripts/check_cleaned.py) so the OpenRefine step connects to the rest of the workflow. While testing I found that the Census checksum didn't match anymore because the file was saved on Windows and git changed the line endings, so I fixed the manifest and the script so it doesn't happen again. I also made the Census API key only required for a new download. Last I tested everything from a fresh clone, saved the pip freeze output and wrote the Reproducing section.
 
 ### Shuvam Sinha
  
+## Reproducing
+
+Everything needed to rerun our project is in this repo, including the raw data, the cleaned data and all of the scripts. All of our data files are under 50MB so nothing has to be downloaded from Box. The workflow is split into two parts because we cleaned the data in OpenRefine. [run_acquisition.py](run_acquisition.py) runs everything up to the OpenRefine step and [run_analysis.py](run_analysis.py) runs everything from the cleaned OpenRefine exports to the final results. Neither one has any analysis code in it, they just call the separate scripts in [scripts](scripts) in order and stop if one of them fails.
+
+### 1. Set up Python
+
+We used Python 3.12. From the main folder of the repo run:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+On Windows activate it with `.venv\Scripts\activate` instead. The packages we installed directly are in [requirements.txt](requirements.txt) and the full list of exact versions we ran with, from `pip freeze`, is in [requirements-freeze.txt](requirements-freeze.txt).
+
+### 2. Run the acquisition workflow
+
+```bash
+python run_acquisition.py
+```
+
+This runs these scripts in order:
+
+1. [acquire_census.py](scripts/acquire_census.py) gets the Census ACS income and poverty data
+2. [acquire_places.py](scripts/acquire_places.py) gets the CDC PLACES health data
+3. [acquire_fea.py](scripts/acquire_fea.py) gets the USDA Food Environment Atlas zip
+4. [extract_fea.py](scripts/extract_fea.py) unzips the Food Atlas so OpenRefine can open StateAndCountyData.csv
+
+Each acquire script checks if its raw file is already in [data/raw](data/raw). Since we included our raw files, it will just compare the SHA-256 checksum of the file to the one saved in its manifest ([acs5_manifest.json](data/raw/acs5_manifest.json), [places_manifest.json](data/raw/places_manifest.json), [fea_manifest.json](data/raw/fea_manifest.json)) and print "Checksum OK." If the checksum doesn't match the script stops. If you delete a raw file and its manifest the script downloads a new copy and writes a new manifest. We tested this for PLACES and the Food Atlas and the new downloads had the exact same checksums as ours. Downloading the Census data again needs a free API key from https://api.census.gov/data/key_signup.html saved as an environment variable called `CENSUS_API_KEY`. The key is only needed for a new download, not for checking the file we already have.
+
+### 3. Clean the data in OpenRefine
+
+This is the one step that isn't automated. Our cleaned files are already in [data/processed](data/processed) so you can skip to step 4 if you just want to rerun the analysis. To redo the cleaning, do this for each dataset in OpenRefine:
+
+1. Create a new project from the raw file. When importing make sure "Parse cell text into numbers, dates" is unchecked, otherwise the FIPS codes lose their leading zeros.
+2. Go to Undo / Redo, click Apply and paste in the recipe for that dataset.
+3. Click Export, choose Comma-separated value and save it to [data/processed](data/processed) with the file name below.
+
+| Raw file | OpenRefine recipe | Save the export as |
+|---|---|---|
+| [data/raw/acs5_county_2024.csv](data/raw/acs5_county_2024.csv) | [county_income_operations](data/openrefine_history/county_income_operations) | `data/processed/county_income_2024_cleaned.csv` |
+| [data/raw/places_county_2025.csv](data/raw/places_county_2025.csv) | [places_operations.json](data/openrefine_history/places_operations.json) | `data/processed/places_county_2025_clean.csv` |
+| `data/raw/fea_county_2025/StateAndCountyData.csv` made in step 2 | [fea_operations.json](data/openrefine_history/fea_operations.json) | `data/processed/fea_clean.csv` |
+
+### 4. Run the analysis workflow
+
+```bash
+python run_analysis.py
+```
+
+This runs these scripts in order:
+
+1. [check_cleaned.py](scripts/check_cleaned.py) makes sure the three cleaned files are there and every FIPS code is 5 digits and unique. It saves a checksum of each cleaned file to [cleaned_manifest.json](data/processed/cleaned_manifest.json) so there is a record of which cleaned data the results came from.
+2. [integrate.py](scripts/integrate.py) merges the three datasets on FIPS into [merged_county.csv](data/processed/merged_county.csv)
+3. [explore.py](scripts/explore.py) makes the descriptive stats, correlations and the first figures
+4. [analyze_correlations.py](scripts/analyze_correlations.py) makes the correlation tables and finds the triple burden counties
+5. [analyze_regression.py](scripts/analyze_regression.py) runs the regression models
+6. [make_figures.py](scripts/make_figures.py) makes the figures for the final report
+
+All outputs go to [results](results) and [results/figures](results/figures). We ran both workflows from a fresh clone in a new virtual environment and every results CSV came out exactly the same as the ones in the repo. The only differences were the date and time printed at the top of the regression summaries.
+
 ## References
 
 ### Datasets

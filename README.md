@@ -134,7 +134,7 @@ Finally, we standardized the text in the name columns by converting them to lowe
 
 Overall, these steps produced a consistently formatted ACS dataset with descriptive column names and a reliable FIPS key, ready to merge with the other two. Cleaning improved consistency and accuracy at a small cost to completeness. 
 
-## Integrating Data 
+### Integrating Data 
 
 Once we fully cleaned our data, we created a merge script that merged each dataset into one. We did this by merging it on the FIPS code that uniquely identifies each county allowing us to be confident that record linkage was accurate and conducted correctly. The script for record linkage can be found here: [Integration Script](scripts/integrate.py)
 

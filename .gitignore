@@ -1,0 +1,4 @@
+data/raw/fea_county_2025/
+__pycache__/
+.venv/
+.DS_Store

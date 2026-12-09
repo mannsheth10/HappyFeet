@@ -4,8 +4,8 @@ Model 1: obesity ~ low_access
 Dep. Variable:                obesity   R-squared:                       0.003
 Model:                            OLS   Adj. R-squared:                  0.003
 Method:                 Least Squares   F-statistic:                     9.697
-Date:                Mon, 07 Dec 2026   Prob (F-statistic):            0.00186
-Time:                        11:10:52   Log-Likelihood:                -8748.8
+Date:                Wed, 09 Dec 2026   Prob (F-statistic):            0.00186
+Time:                        17:52:42   Log-Likelihood:                -8748.8
 No. Observations:                2944   AIC:                         1.750e+04
 Df Residuals:                    2942   BIC:                         1.751e+04
 Df Model:                           1                                         
@@ -31,8 +31,8 @@ Model 2: obesity ~ low_access + median_income + poverty_rate
 Dep. Variable:                obesity   R-squared:                       0.414
 Model:                            OLS   Adj. R-squared:                  0.413
 Method:                 Least Squares   F-statistic:                     691.1
-Date:                Mon, 07 Dec 2026   Prob (F-statistic):               0.00
-Time:                        11:10:52   Log-Likelihood:                -7968.0
+Date:                Wed, 09 Dec 2026   Prob (F-statistic):               0.00
+Time:                        17:52:42   Log-Likelihood:                -7968.0
 No. Observations:                2944   AIC:                         1.594e+04
 Df Residuals:                    2940   BIC:                         1.597e+04
 Df Model:                           3                                         

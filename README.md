@@ -13,14 +13,13 @@
 ## Summary
 For this project we want to look at whether where people live has anything to do with how healthy they are. More specifically, we're trying to see if counties where a lot of people live far from a grocery store also have higher adult obesity and diabetes rates, and if that holds up once income and poverty are taken into account. People assume bad food access and poor health go together, so we wanted to actually test it. 
 
-In our project, we wanted to determine whether the location of people and where they live has an effect on their health. We wanted to see if counties with less access to grocery stores observe a higher adult obesity and diabetes rate while taking into account income levels. We were interested in analyzing if less access to food leads to poor health for people in those counties. In our project, we utilized 3 different datasets and combined them all together for analysis. The first dataset is a U.S Census dataset (Raw data can be found [here](data/raw/acs5_county_2024.csv)) providing income levels on a per county basis allowing us access to wealth and poverty levels inside each county. The next dataset is from the USDA Food Environment Atlas (raw data can be found [here](data/raw/fea_county_2025.zip)) and provides information on access to food and grocery stores on a per county basis. The final dataset is from the CDC (raw data can be found [here](data/raw/places_county_2025.csv)) and provides information on obesity and diabetes rates also on a per county basis. All 3 of these datasets were merged together using the Federal Information Processing Standards (FIPS) code for each county with each county having its own unique code that could be used to match records across different datasets. 
+We utilized 3 different datasets and combined them all together for analysis. The first dataset is a U.S Census dataset (Raw data can be found [here](data/raw/acs5_county_2024.csv)) providing income levels on a per county basis allowing us access to wealth and poverty levels inside each county. The next dataset is from the USDA Food Environment Atlas (raw data can be found [here](data/raw/fea_county_2025.zip)) and provides information on access to food and grocery stores on a per county basis. The final dataset is from the CDC (raw data can be found [here](data/raw/places_county_2025.csv)) and provides information on obesity and diabetes rates also on a per county basis. All 3 of these datasets were merged together using the Federal Information Processing Standards (FIPS) code for each county with each county having its own unique code that could be used to match records across different datasets. 
 
-Our motivation for this project mainly came from when we were brainstorming as a group and someone brought up how there are not too many grocery stores directly on campus. After hearing this, someone thought of the idea of analyzing access to grocery stores and how that affects the health of those individuals. From a simple comment about campus grocery stores, we decided to extrapolate to the entire country and determine how access to grocery stores in a given county may affect the health of the individuals in those counties. 
+Our motivation for this project mainly came from when we were brainstorming as a group and someone brought up how there are not too many grocery stores directly on campus. After hearing this, someone thought of the idea of analyzing access to grocery stores and how that affects the health of those individuals. From that one comment we decided to look at how grocery store access relates to health across every county in the country. 
 
 Our research question is among US counties is the share of residents with low access to grocery stores associated with higher adult obesity and diabetes, after adjusting for poverty rates and median household income. We then broke this research question down into 4 parts. 1. How strong is the link between the share of a county's population with low food access and its obesity and diabetes rates on their own, before we add in any other variables? 2. Once median household income and the poverty rates are added, does food access still matter or does most of the effect turn out to really be about income? And does poor food access hurt more in low income counties than in wealthier ones? 3. Which groups matter the most? The USDA data breaks low access down for low income residents, households without a car, kids and seniors, so which of these lines up most with health outcomes? PLACES also has a self reported food insecurity measure, so is living far from a store or not being able to afford food the bigger factor? 4. Where are the counties that have all three problems at once, meaning low food access, high poverty and high obesity, and do they cluster in certain states or regions? 
 
 To summarize our findings, we concluded that distance to a grocery store alone is not a predictor of obesity and diabetes at the county level. The strongest correlation was found when income and poverty were included as variables as well as when it was combined with low income or lack of access to a car. This indicates that low access alone is not the best indicator of diabetes or obesity however there is a moderate correlation when adding income values and access to a car.
-
 
 ## Data Profile
 ### US Census Bureau 
@@ -97,7 +96,7 @@ The three datasets are clean enough to merge on the FIPS code and will be suffic
 
 ## Data Cleaning
 
-Once acquiring our raw data and taking into account our data quality assessment, we began cleaning our dataset utilizing Open Refine. 
+Based on our quality assessment, we cleaned all three datasets in OpenRefine. 
 
 ### USDA Food Environment Atlas
 
@@ -115,9 +114,6 @@ We then converted the Atlas' missing-data codes (-9999 and -8888) to blank cells
 
 Finally, we removed Connecticut's rows because the Atlas uses the old county codes, which do not match the planning-region codes in the other two datasets. Removing them resolves this consistency problem and prevents failed or incorrect merges, which improves accuracy. It does reduce completeness, since Connecticut is no longer represented, so we recorded the excluded rows separately. We thought that the gain in accuracy outweighed the loss in completeness.
 
-Overall, these steps produced a focused, consistently formatted food access dataset that is ready to merge and no longer contains placeholder values. They address consistency, accuracy, and completeness of our dataset allowing for more reliable analysis. 
-
-
 ### PLACES Health Data 
 
 The cleaned dataset can be found here: [PLACES Clean Data](data/processed/places_county_2025_clean.csv)
@@ -130,13 +126,11 @@ Next, we split each confidence interval into lower and upper columns. We removed
 
 Finally, we renamed the columns to match our naming scheme. The county code column became "fips" to match the merge key, and a "places_" prefix prevents name collisions when the datasets are combined. We also corrected the obesity confidence interval labels, where the lower and upper bounds had initially been given each other's names. This improves consistency through clear, predictable names, and it improves accuracy by labeling each bound correctly.
 
-Overall, these steps produced a numeric, consistently labeled PLACES dataset that is ready to merge and analyze. Cleaning improved consistency and accuracy so it can be ready for analysis. 
-
 ### County Income and Poverty Data
 
 The cleaned dataset can be found here: [County Income Clean Data](data/processed/county_income_2024_cleaned.csv)
 
-The full Open Refine data cleaning JSON recipe can be found here: [County Income Recipe](data/openrefine_history/county_income_operations)
+The full Open Refine data cleaning JSON recipe can be found here: [County Income Recipe](data/openrefine_history/county_income_operations.json)
 
 The first step in our ACS data cleaning was to split the combined name column at the comma into county_name and state_name. This allows us to filter, group, and compare by county or by state. It improves consistency, because each column now holds one kind of information in one format.
 
@@ -146,13 +140,11 @@ Our next step was to create the FIPS code by attaching the county code to the st
 
 After that, we removed the Puerto Rico rows. The Atlas and PLACES datasets cover only the 50 states and the District of Columbia, so Puerto Rico would have no match. Removing it aligns the three datasets and prevents unmatched records from entering the merge, which improves consistency and accuracy. It slightly reduces completeness, but we felt that matching the geographic coverage was more important.
 
-Finally, we standardized the text in the name columns by converting them to lowercase, replacing spaces in county names with underscores, and removing the leading space left in the state name by the split. This removes hidden characters that could cause mismatches, which improves consistency and accuracy.
-
-Overall, these steps produced a consistently formatted ACS dataset with descriptive column names and a reliable FIPS key, ready to merge with the other two. Cleaning improved consistency and accuracy at a small cost to completeness. 
+Finally, we standardized the text in the name columns by converting them to lowercase, replacing spaces in county names with underscores, and removing the leading space left in the state name by the split. This removes hidden characters that could cause mismatches, which improves consistency and accuracy. Last, we replaced the -666666666 placeholder in De Baca County's median income with a blank cell, since it is a Census code and not a real income.
 
 ### Integrating Data 
 
-Once we fully cleaned our data, we created a merge script that merged each dataset into one. We did this by merging it on the FIPS code that uniquely identifies each county allowing us to be confident that record linkage was accurate and conducted correctly. The script for record linkage can be found here: [Integration Script](scripts/integrate.py) and a description of our integration process can be found [here](docs/merged_process.md)
+Once we fully cleaned our data, we created a merge script that merged each dataset into one. We did this by merging it on the FIPS code that uniquely identifies each county, which made the record linkage reliable. The script for record linkage can be found here: [Integration Script](scripts/integrate.py) and a description of our integration process can be found [here](docs/merged_process.md)
 
 The merged dataset can be found here: [Merged Data](data/processed/merged_county.csv). Counties not present in all three sources are listed in [merge_unmatched.csv](data/processed/merge_unmatched.csv), and row and missing-value counts are in [merge_summary.json](data/processed/merge_summary.json).
 
@@ -160,7 +152,7 @@ The merged dataset can be found here: [Merged Data](data/processed/merged_county
 
 In conducting analysis to answer our 4 main questions originally found in our project plan [Project Plan](ProjectPlan.md), we found many differing results. To start, overall low access to grocery stores without considering income was not meaningfully correlated with diabetes or obesity. We found that diabetes has only a -0.07 R value and obesity only presents a -0.06 R value. Alongside this, as seen below, the trend line in the access-obesity scatterplot is nearly flat and slopes slightly downward: obesity changes by only −0.014 points for each 1-point increase in low access. On its own, low access explains about 0.3% of the variation in each outcome (R² = 0.003). Given these values, the correlation is negligible meaning there is not a high correlation between low access with diabetes and obesity. 
 
-![Low-Access to Obesity](results/fig_low_access_vs_health.png)
+![Low-Access to Obesity](results/figures/scatter_access_obesity.png)
 
 Moving to our next question about whether adding income changes our findings from the first question, we found that adding median household income and poverty rate raises R² to 0.414 for obesity and 0.659 for diabetes. For diabetes, the low-access coefficient shrinks from −0.0062 to −0.0012 and is no longer statistically significant (p = 0.374). For obesity, it stays slightly negative (−0.0108), so 10 more points of low access goes with about 0.1 points less obesity. Given this data, we can conclude that income matters far more compared to the average as each additional $10,000 of median income is associated with 1.45 points less obesity.
 
@@ -193,20 +185,51 @@ One of the biggest challenges we faced was matching all of the counties together
 ## Contribution Breakdown
 
 ### Mann Sheth
-The contribution report for everything up to milestone 3 can be found [here](cont_files/Mann_Sheth_StatusReport_Contribution.md). For the final phase of our project, I was tasked with taking the merged dataset created by Vansh and using it to answer the 4 main questions we outlined in the Project Plan. I created the scripts for data analysis and data visualization. For the final phase of our project, I was tasked with taking the merged dataset created by Vansh and using it to solve our 4 main questions that we outlined in the Project Plan. I created the scripts for data analysis as well as data visualization (correlation and regression plots). I ensured that these scripts would be reproducible so they run as steps in the workflow with no manual edits.
+The contribution report for everything up to milestone 3 can be found [here](cont_files/Mann_Sheth_StatusReport_Contribution.md). For the final phase of our project, I was tasked with taking the merged dataset created by Vansh and using it to solve our 4 main questions that we outlined in the Project Plan. I created the scripts for data analysis as well as data visualization (correlation and regression plots). I ensured that these scripts would be reproducible so they run as steps in the workflow with no manual edits.
 
 ### Jacob Drucker 
 
 The contribution report for everything up to milestone 3 can be found [here](cont_files/Jacob_Drucker_StatusReport_Contribution.md).For the final part of our project, I was tasked with creating the README based off of everything we have done to this point as well as the new information my group members found. I compiled all of the information from past milestones, answered all README questions outlined in the project description based on our data acquisition and analysis and linked all necessary files to the README. Overall, my task was to document all parts of the project and answer the imperative questions surrounding data acquisition, data quality, data cleaning, findings, future work and challenges bringing together our final report that can be found in the README.
 
 ### Vansh Patel
-The contribution report for everything up to milestone 3 can be found [here](cont_files/Vansh_Patel_StatusReport_Contribution.md). Before that I merged the three cleaned datasets with the integration script and did the first exploratory analysis. For the final part I was in charge of the workflow and reproducibility. I wrote the two workflow scripts [run_acquisition.py](run_acquisition.py) and [run_analysis.py](run_analysis.py) that call all of our scripts in order, and added [extract_fea.py](scripts/extract_fea.py) and [check_cleaned.py](scripts/check_cleaned.py) so the OpenRefine step connects to the rest of the workflow. While testing I found that the Census checksum didn't match anymore because the file was saved on Windows and git changed the line endings, so I fixed the manifest and the script so it doesn't happen again. I also made the Census API key only required for a new download. Last I tested everything from a fresh clone, saved the pip freeze output and wrote the Reproducing section.
+The contribution report for everything up to milestone 3 can be found [here](cont_files/Vansh_Patel_StatusReport_Contribution.md). Before that I merged the three cleaned datasets with the integration script and did the first exploratory analysis. For the final part I was in charge of the workflow and reproducibility. I wrote the [Snakefile](Snakefile) that ties all of our scripts together and added [verify_raw.py](scripts/verify_raw.py), [extract_fea.py](scripts/extract_fea.py) and [check_cleaned.py](scripts/check_cleaned.py) so the checksums get checked and the OpenRefine step connects to the rest of the workflow. While testing I found that the Census checksum didn't match anymore because the file was saved on Windows and git changed the line endings, so I fixed the manifest and the script so it doesn't happen again. I also made the Census API key only required for a new download, and added the step that replaces the -666666666 income placeholder to the Census OpenRefine recipe since it was missing. Last I tested everything from a fresh clone, saved the pip freeze output and wrote the Reproducing section.
 
 ### Shuvam Sinha
- 
+The contribution report for everything up to milestone 3 can be found [here](cont_files/Shuvam_Sinha_StatusReport_Contribution.md). For that milestone Shuvam handled the USDA Food Environment Atlas from start to finish, writing the acquisition script, the quality assessment and the OpenRefine cleaning. For the final part he was in charge of the metadata and documentation. He wrote the machine readable DCAT metadata in [metadata.json](metadata.json), the [data dictionary](docs/data_dictionary.md) for the merged dataset, the code [LICENSE](LICENSE) and [DATA_LICENSE.md](DATA_LICENSE.md) covering our data and the terms for each source, and the [references](docs/references.md). He also fixed links and made edits throughout the README.
+
 ## Reproducing
 
-Everything needed to rerun our project is in this repo, including the raw data, the cleaned data and all of the scripts. All of our data files are under 50MB so nothing has to be downloaded from Box. The workflow is split into two parts because we cleaned the data in OpenRefine. [run_acquisition.py](run_acquisition.py) runs everything up to the OpenRefine step and [run_analysis.py](run_analysis.py) runs everything from the cleaned OpenRefine exports to the final results. Neither one has any analysis code in it, they just call the separate scripts in [scripts](scripts) in order and stop if one of them fails.
+Everything needed to rerun our project is in this repo, including the raw data, the cleaned data and all of the scripts. All of our data files are under 50MB so nothing has to be downloaded from Box. The workflow is a [Snakefile](Snakefile) that we run with Snakemake. Every rule in it runs one of the separate scripts in [scripts](scripts), so each step has its own inputs and outputs and can also be run by itself. Because we cleaned the data in OpenRefine the workflow has two targets. `acquire` goes from downloading the data up to the OpenRefine step, and `all` goes from the cleaned OpenRefine exports to the final results.
+
+```mermaid
+flowchart TB
+    acquire_census --> verify_raw
+    acquire_places --> verify_raw
+    acquire_fea --> verify_raw
+    verify_raw --> extract_fea
+    extract_fea --> openrefine[OpenRefine cleaning, done by hand with the saved recipes]
+    acquire_census --> openrefine
+    acquire_places --> openrefine
+    openrefine --> check_cleaned
+    check_cleaned --> integrate
+    integrate --> explore
+    integrate --> analyze_correlations
+    integrate --> analyze_regression
+    integrate --> make_figures
+```
+
+### Repository layout
+
+- [data/raw](data/raw) has the raw downloads and a manifest for each one with the source URL, download time and SHA-256 checksum
+- [data/openrefine_history](data/openrefine_history) has the OpenRefine recipe for each dataset
+- [data/processed](data/processed) has the cleaned files, the merged dataset and the merge records
+- [data/etc](data/etc) has the first copies of the data we uploaded for Milestone 2. They aren't used by the workflow, we kept them as a record
+- [scripts](scripts) has one script per step, named after what it does
+- [results](results) has the tables and regression output and [results/figures](results/figures) has the report figures
+- [docs](docs) has the quality assessments, the [data dictionary](docs/data_dictionary.md), the integration notes and the references
+- [cont_files](cont_files) has each of our contribution summaries from the earlier milestones
+
+Raw and processed file names say what the data is and what year it covers, and the columns in the cleaned files start with the source they came from (`places_`, `fea_`, `acs_`) so they don't collide after the merge.
 
 ### 1. Set up Python
 
@@ -218,22 +241,21 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-On Windows activate it with `.venv\Scripts\activate` instead. The packages we installed directly are in [requirements.txt](requirements.txt) and the full list of exact versions we ran with, from `pip freeze`, is in [requirements-freeze.txt](requirements-freeze.txt).
+On Windows activate it with `.venv\Scripts\activate` instead. This installs Snakemake too. The packages we installed directly are in [requirements.txt](requirements.txt) and the full list of exact versions we ran with, from `pip freeze`, is in [requirements-freeze.txt](requirements-freeze.txt).
 
 ### 2. Run the acquisition workflow
 
 ```bash
-python run_acquisition.py
+snakemake --cores 1 acquire
 ```
 
-This runs these scripts in order:
+This runs these rules:
 
-1. [acquire_census.py](scripts/acquire_census.py) gets the Census ACS income and poverty data
-2. [acquire_places.py](scripts/acquire_places.py) gets the CDC PLACES health data
-3. [acquire_fea.py](scripts/acquire_fea.py) gets the USDA Food Environment Atlas zip
-4. [extract_fea.py](scripts/extract_fea.py) unzips the Food Atlas so OpenRefine can open StateAndCountyData.csv
+1. `acquire_census`, `acquire_places` and `acquire_fea` run [acquire_census.py](scripts/acquire_census.py), [acquire_places.py](scripts/acquire_places.py) and [acquire_fea.py](scripts/acquire_fea.py). Since our raw files are already in [data/raw](data/raw), Snakemake skips these. If you delete a raw file and its manifest, the rule downloads a new copy and writes a new manifest.
+2. `verify_raw` runs [verify_raw.py](scripts/verify_raw.py), which recomputes the SHA-256 checksum of every raw file and compares it to the one in its manifest ([acs5_manifest.json](data/raw/acs5_manifest.json), [places_manifest.json](data/raw/places_manifest.json), [fea_manifest.json](data/raw/fea_manifest.json)). If any file changed the workflow stops. This check runs every time you run `acquire`.
+3. `extract_fea` runs [extract_fea.py](scripts/extract_fea.py), which unzips the Food Atlas so OpenRefine can open StateAndCountyData.csv.
 
-Each acquire script checks if its raw file is already in [data/raw](data/raw). Since we included our raw files, it will just compare the SHA-256 checksum of the file to the one saved in its manifest ([acs5_manifest.json](data/raw/acs5_manifest.json), [places_manifest.json](data/raw/places_manifest.json), [fea_manifest.json](data/raw/fea_manifest.json)) and print "Checksum OK." If the checksum doesn't match the script stops. If you delete a raw file and its manifest the script downloads a new copy and writes a new manifest. We tested this for PLACES and the Food Atlas and the new downloads had the exact same checksums as ours. Downloading the Census data again needs a free API key from https://api.census.gov/data/key_signup.html saved as an environment variable called `CENSUS_API_KEY`. The key is only needed for a new download, not for checking the file we already have.
+We tested downloading PLACES and the Food Atlas again from scratch and the new files had the exact same checksums as ours. Downloading the Census data again needs a free API key from https://api.census.gov/data/key_signup.html saved as an environment variable called `CENSUS_API_KEY`. The key is only needed for a new download, not for checking the file we already have.
 
 ### 3. Clean the data in OpenRefine
 
@@ -245,24 +267,24 @@ This is the one step that isn't automated. Our cleaned files are already in [dat
 
 | Raw file | OpenRefine recipe | Save the export as |
 |---|---|---|
-| [data/raw/acs5_county_2024.csv](data/raw/acs5_county_2024.csv) | [county_income_operations](data/openrefine_history/county_income_operations) | `data/processed/county_income_2024_cleaned.csv` |
+| [data/raw/acs5_county_2024.csv](data/raw/acs5_county_2024.csv) | [county_income_operations.json](data/openrefine_history/county_income_operations.json) | `data/processed/county_income_2024_cleaned.csv` |
 | [data/raw/places_county_2025.csv](data/raw/places_county_2025.csv) | [places_operations.json](data/openrefine_history/places_operations.json) | `data/processed/places_county_2025_clean.csv` |
 | `data/raw/fea_county_2025/StateAndCountyData.csv` made in step 2 | [fea_operations.json](data/openrefine_history/fea_operations.json) | `data/processed/fea_clean.csv` |
 
 ### 4. Run the analysis workflow
 
 ```bash
-python run_analysis.py
+snakemake --cores 1 --forceall all
 ```
 
-This runs these scripts in order:
+`--forceall` makes Snakemake rerun every analysis step even if the results in the repo look up to date. It doesn't touch the raw data because the analysis starts from the cleaned files. This runs these rules:
 
-1. [check_cleaned.py](scripts/check_cleaned.py) makes sure the three cleaned files are there and every FIPS code is 5 digits and unique. It saves a checksum of each cleaned file to [cleaned_manifest.json](data/processed/cleaned_manifest.json) so there is a record of which cleaned data the results came from.
-2. [integrate.py](scripts/integrate.py) merges the three datasets on FIPS into [merged_county.csv](data/processed/merged_county.csv)
-3. [explore.py](scripts/explore.py) makes the descriptive stats, correlations and the first figures
-4. [analyze_correlations.py](scripts/analyze_correlations.py) makes the correlation tables and finds the triple burden counties
-5. [analyze_regression.py](scripts/analyze_regression.py) runs the regression models
-6. [make_figures.py](scripts/make_figures.py) makes the figures for the final report
+1. `check_cleaned` runs [check_cleaned.py](scripts/check_cleaned.py), which makes sure the three cleaned files are there and every FIPS code is 5 digits and unique. It saves a checksum of each cleaned file to [cleaned_manifest.json](data/processed/cleaned_manifest.json) so there is a record of which cleaned data the results came from.
+2. `integrate` runs [integrate.py](scripts/integrate.py), which merges the three datasets on FIPS into [merged_county.csv](data/processed/merged_county.csv)
+3. `explore` runs [explore.py](scripts/explore.py) for the descriptive stats, correlations and the first figures
+4. `analyze_correlations` runs [analyze_correlations.py](scripts/analyze_correlations.py) for the correlation tables and the triple burden counties
+5. `analyze_regression` runs [analyze_regression.py](scripts/analyze_regression.py) for the regression models
+6. `make_figures` runs [make_figures.py](scripts/make_figures.py) for the figures in the final report
 
 All outputs go to [results](results) and [results/figures](results/figures). We ran both workflows from a fresh clone in a new virtual environment and every results CSV came out exactly the same as the ones in the repo. The only differences were the date and time printed at the top of the regression summaries.
 
@@ -278,15 +300,18 @@ U.S. Department of Agriculture, Economic Research Service. (2025). *Food Environ
 
 ### Software
 
-Python Software Foundation. *Python* (Version 3.13). https://www.python.org
+Python Software Foundation. (2024). *Python* (Version 3.12.7) [Computer software]. https://www.python.org
 
-The pandas development team. *pandas* (Version 2.3.1). https://pandas.pydata.org
+The pandas development team. (2026). *pandas* (Version 3.1.2) [Computer software]. https://pandas.pydata.org
 
-Hunter, J. D., & Matplotlib Development Team. *Matplotlib* (Version 3.10.0). https://matplotlib.org
+Harris, C. R., et al. (2020). Array programming with NumPy. *Nature, 585*, 357–362. https://doi.org/10.1038/s41586-020-2649-2 (NumPy version 2.5.5)
 
-Reitz, K. *Requests* (Version 2.34.2). https://requests.readthedocs.io
+Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. *Computing in Science & Engineering, 9*(3), 90–95. https://doi.org/10.1109/MCSE.2007.55 (Matplotlib version 3.11.2)
 
-OpenRefine contributors. *OpenRefine* (Version 3.10.0). https://openrefine.org
+Seabold, S., & Perktold, J. (2010). Statsmodels: Econometric and statistical modeling with Python. *Proceedings of the 9th Python in Science Conference*. https://www.statsmodels.org (statsmodels version 0.15.0)
 
-Köster, J., & Snakemake contributors. *Snakemake* (Version 9.21.0). https://snakemake.github.io
+Reitz, K. *Requests* (Version 2.34.2) [Computer software]. https://requests.readthedocs.io
 
+OpenRefine contributors. *OpenRefine* (Version 3.10.0) [Computer software]. https://openrefine.org
+
+Mölder, F., Jablonski, K. P., Letcher, B., Hall, M. B., Tomkins-Tinch, C. H., Sochat, V., Forster, J., Lee, S., Twardziok, S. O., Kanitz, A., Wilm, A., Holtgrewe, M., Rahmann, S., Nahnsen, S., & Köster, J. (2021). Sustainable data analysis with Snakemake. *F1000Research, 10*, 33. https://doi.org/10.12688/f1000research.29032.2 (Snakemake version 9.21.0)

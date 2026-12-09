@@ -121,6 +121,7 @@ Overall, these steps produced a focused, consistently formatted food access data
 ### PLACES Health Data 
 
 The cleaned dataset can be found here: [PLACES Clean Data](data/processed/places_county_2025_clean.csv)
+
 The full Open Refine data cleaning JSON recipe can be found here: [PLACES Recipe](data/openrefine_history/places_operations.json)
 
 The first step in our PLACES data cleaning was to remove unneeded variables. We reordered the columns and kept eleven: the county FIPS code, state, county name, total population, adult population, and the adjusted prevalence and 95% confidence interval for obesity, food insecurity, and diabetes. This limits our analysis to relevant data and keeps the dataset aligned with the other two, which improves consistency. It also supports accuracy by leaving out measures that do not fit our analysis.
@@ -134,6 +135,7 @@ Overall, these steps produced a numeric, consistently labeled PLACES dataset tha
 ### County Income and Poverty Data
 
 The cleaned dataset can be found here: [County Income Clean Data](data/processed/county_income_2024_cleaned.csv)
+
 The full Open Refine data cleaning JSON recipe can be found here: [County Income Recipe](data/openrefine_history/county_income_operations)
 
 The first step in our ACS data cleaning was to split the combined name column at the comma into county_name and state_name. This allows us to filter, group, and compare by county or by state. It improves consistency, because each column now holds one kind of information in one format.

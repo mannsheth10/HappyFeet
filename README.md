@@ -142,7 +142,7 @@ Once we fully cleaned our data, we created a merge script that merged each datas
 
 In conducting analysis to answer our 4 main questions originally found in our project plan [Project Plan](ProjectPlan.md), we found many differing results. To start, overall low access to grocery stores without considering income was not meaningfully correlated with diabetes or obesity. We found that diabetes has only a -0.07 R value and obesity only presents a -0.06 R value. Alongside this, as seen below, the trend line in the access-obesity scatterplot is nearly flat and slopes slightly downward: obesity changes by only −0.014 points for each 1-point increase in low access. On its own, low access explains about 0.3% of the variation in each outcome (R² = 0.003). Given these values, the correlation is negligible meaning there is not a high correlation between low access with diabetes and obesity. 
 
-[Low-Access to Obesity](results/fig_low_access_vs_health.png)
+![Low-Access to Obesity](results/fig_low_access_vs_health.png)
 
 Moving to our next question about whether adding income changes our findings from the first question, we found that adding median household income and poverty rate raises R² to 0.414 for obesity and 0.659 for diabetes. For diabetes, the low-access coefficient shrinks from −0.0062 to −0.0012 and is no longer statistically significant (p = 0.374). For obesity, it stays slightly negative (−0.0108), so 10 more points of low access goes with about 0.1 points less obesity. Given this data, we can conclude that income matters far more compared to the average as each additional $10,000 of median income is associated with 1.45 points less obesity.
 

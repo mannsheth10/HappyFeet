@@ -7,7 +7,5 @@
   "dataset": "acs/acs5 2024",
   "downloaded_utc": "2026-11-12T02:48:19.163318+00:00",
   "row_count": 3222,
-  "sha256": "358647cc1a9e4a74db3a6945c061014a83982e5078d9c8906d2f198a6a15e29f",
-  "sha256_original_crlf": "fd533f2e9c9cdfa6551340e5262b4e42b2d1a2b10fca83e077f110dbc43cd5d2",
-  "note": "The file was first saved on Windows with CRLF line endings and git stored it with LF endings. The data is the same, sha256 is for the LF file that is in the repo."
+  "sha256": "fd533f2e9c9cdfa6551340e5262b4e42b2d1a2b10fca83e077f110dbc43cd5d2"
 }

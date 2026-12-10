@@ -1802,7 +1802,7 @@ fips,county_name,state_name,total_population,median_household_income,poverty_sta
 35006,cibola_county,new_mexico,26845,50759,25230,7165,35,006
 35007,colfax_county,new_mexico,12322,53554,11652,2115,35,007
 35009,curry_county,new_mexico,47638,57309,46520,9541,35,009
-35011,de_baca_county,new_mexico,1576,,1562,242,35,011
+35011,de_baca_county,new_mexico,1576,null,1562,242,35,011
 35013,doña_ana_county,new_mexico,224266,56848,218348,46562,35,013
 35015,eddy_county,new_mexico,61105,78426,60293,8344,35,015
 35017,grant_county,new_mexico,27775,44958,27009,5268,35,017

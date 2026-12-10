@@ -1,11 +1,11 @@
 {
-  "checked_utc": "2026-12-09T23:52:39.543332+00:00",
+  "checked_utc": "2026-12-10T00:31:11.190860+00:00",
   "files": [
     {
       "file": "data/processed/county_income_2024_cleaned.csv",
-      "openrefine_recipe": "data/openrefine_history/county_income_operations.json",
+      "openrefine_recipe": "data/openrefine_history/county_income_operations",
       "rows": 3144,
-      "sha256": "4661d26b8bacf0bf8ae0bd479e56a9de4dcd411c03ffa2375a343067ccb0342b"
+      "sha256": "9e6e411cb0a1cbdb62771914e1be218ec341c67fe02abe062013072af8d1e7d6"
     },
     {
       "file": "data/processed/fea_clean.csv",

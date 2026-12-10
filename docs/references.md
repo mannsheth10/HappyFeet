@@ -10,18 +10,14 @@ U.S. Department of Agriculture, Economic Research Service. (2025). *Food Environ
 
 ## Software
 
-Python Software Foundation. *Python* Version 3.12.7. https://www.python.org
+Python Software Foundation. *Python* (Version 3.13). https://www.python.org
 
-The pandas development team. *pandas* Version 3.1.2. https://pandas.pydata.org
+The pandas development team. *pandas* (Version 2.3.1). https://pandas.pydata.org
 
-NumPy developers. *NumPy* Version 2.5.5. https://numpy.org
+Hunter, J. D., & Matplotlib Development Team. *Matplotlib* (Version 3.10.0). https://matplotlib.org
 
-Hunter, J. D., & Matplotlib Development Team. *Matplotlib* Version 3.11.2. https://matplotlib.org
+Reitz, K. *Requests* (Version 2.34.2). https://requests.readthedocs.io
 
-Seabold, S., & Perktold, J. *statsmodels* Version 0.15.0. https://www.statsmodels.org
+OpenRefine contributors. *OpenRefine* (Version 3.10.0). https://openrefine.org
 
-Reitz, K. *Requests* Version 2.34.2. https://requests.readthedocs.io
-
-OpenRefine contributors. *OpenRefine* Version 3.10.0. https://openrefine.org
-
-Mölder, F., Jablonski, K. P., Letcher, B., Hall, M. B., Tomkins-Tinch, C. H., Sochat, V., Forster, J., Lee, S., Twardziok, S. O., Kanitz, A., Wilm, A., Holtgrewe, M., Rahmann, S., Nahnsen, S., & Köster, J. 2021. Sustainable data analysis with Snakemake. *F1000Research, 10*, 33. https://doi.org/10.12688/f1000research.29032.2
+Köster, J., & Snakemake contributors. *Snakemake* (Version 9.21.0). https://snakemake.github.io

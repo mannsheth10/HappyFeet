@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PROCESSED = ROOT / "data" / "processed"
 
 CLEANED = {
-    "county_income_2024_cleaned.csv": "data/openrefine_history/county_income_operations.json",
+    "county_income_2024_cleaned.csv": "data/openrefine_history/county_income_operations",
     "fea_clean.csv": "data/openrefine_history/fea_operations.json",
     "places_county_2025_clean.csv": "data/openrefine_history/places_operations.json",
 }

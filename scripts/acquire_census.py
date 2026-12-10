@@ -16,8 +16,14 @@ BASE_URL = f"https://api.census.gov/data/{YEAR}/acs/acs5"
 VARIABLES = ["NAME", "B01003_001E", "B19013_001E", "B17001_001E", "B17001_002E"]  # name, total pop, median household income
 GEOGRAPHY = "county:*"               # all counties; add "&in=state:17" 
  
-#key, only needed when downloading. If the raw file is already here we just check the checksum
+#key
 API_KEY = os.environ.get("CENSUS_API_KEY")
+if not API_KEY:
+    raise SystemExit(
+        "Missing API key. Set it first, e.g.\n"
+        "  macOS/Linux:  export CENSUS_API_KEY='your_key'\n"
+        "  Windows PS:   $env:CENSUS_API_KEY='your_key'"
+    )
  
 params = {
     "get": ",".join(VARIABLES),
@@ -32,12 +38,6 @@ def sha256_of(path: Path) -> str:
  
 # First run: download, checksum, write the receipt
 if not RAW_FILE.exists():
-    if not API_KEY:
-        raise SystemExit(
-            "Missing API key. Set it first, e.g.\n"
-            "  macOS/Linux:  export CENSUS_API_KEY='your_key'\n"
-            "  Windows PS:   $env:CENSUS_API_KEY='your_key'"
-        )
     response = requests.get(BASE_URL, params=params, timeout=60)
     response.raise_for_status()
  
@@ -49,7 +49,7 @@ if not RAW_FILE.exists():
  
     RAW_FILE.parent.mkdir(parents=True, exist_ok=True)
     with RAW_FILE.open("w", newline="", encoding="utf-8") as f:
-        csv.writer(f, lineterminator="\n").writerows(rows)  # always use \n line endings so the checksum is the same on every OS  # first row is the header
+        csv.writer(f).writerows(rows)  # first row is the header
  
     fingerprint = sha256_of(RAW_FILE)
  
